@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Doot brand tokens — warm paper, deep ink, one vermilion accent. */
+@theme {
+  --color-paper: #faf7f2;
+  --color-paper-2: #f3eee5; /* cards / hover */
+  --color-line: #e5ddd0; /* hairlines */
+  --color-ink: #1c1917; /* text */
+  --color-ink-2: #57534e; /* secondary text */
+  --color-ink-3: #8a837a; /* muted */
+  --color-accent: #d9480f; /* vermilion / sindoor */
+  --color-accent-soft: #fbe4d8;
+  --color-ok: #2f6f3e;
+  --color-ok-soft: #dcefe0;
+  --color-warn: #9a6a00;
+  --color-warn-soft: #f8edcf;
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-deva: var(--font-devanagari), serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Small reusable component classes (kept few on purpose). */
+@layer components {
+  .card {
+    @apply rounded-lg border border-line bg-white/60;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-paper-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-ink-3;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-paper px-2 py-0.5 text-xs text-ink-2;
+  }
 }

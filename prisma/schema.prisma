@@ -1,0 +1,137 @@
+// Doot data model. Postgres on Neon.
+// DATABASE_URL = pooled connection (app runtime), DIRECT_URL = direct connection (db push / seed).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// The user's own background. Single row (id = 1) — Doot is a single-user tool.
+model Profile {
+  id          Int      @id @default(1)
+  rawText     String   @default("")
+  education   Json     @default("[]") // [{ institution, degree, field, year }]
+  companies   Json     @default("[]") // [{ name, role, period, highlights }]
+  skills      String[]
+  interests   String[]
+  targetRoles String[]
+  location    String   @default("")
+  summary     String   @default("")
+  updatedAt   DateTime @updatedAt
+}
+
+model Startup {
+  id          String    @id @default(cuid())
+  name        String
+  domain      String    @unique // e.g. "razorpay.com" — used for email patterns + MX
+  website     String
+  sector      String // "Dev tools", "Fintech", "AI", "SaaS", "Consumer", "Climate/EV"
+  subSector   String
+  stage       String // "Seed", "Series A", ..., "Late", "Public"
+  city        String
+  foundedYear Int?
+  description String
+  tags        String[]
+  techStack   String[]
+  sourceUrls  String[]
+  verifiedAt  DateTime
+  people      Person[]
+}
+
+model Person {
+  id          String           @id @default(cuid())
+  name        String
+  role        String
+  startupId   String
+  startup     Startup          @relation(fields: [startupId], references: [id], onDelete: Cascade)
+  linkedinUrl String?
+  twitterUrl  String?
+  githubUrl   String?
+  bio         String
+  sourceUrls  String[]
+  emails      EmailCandidate[]
+  match       Match?
+  outreach    Outreach?
+
+  @@unique([startupId, name])
+}
+
+enum SmtpResult {
+  unknown
+  valid
+  invalid
+  catch_all
+}
+
+enum Confidence {
+  verified // SMTP accepted on a non-catch-all domain, or publicly published
+  likely // top pattern, MX ok, but domain is catch-all / SMTP unknown
+  guess // everything else
+}
+
+model EmailCandidate {
+  id         String     @id @default(cuid())
+  personId   String
+  person     Person     @relation(fields: [personId], references: [id], onDelete: Cascade)
+  email      String
+  pattern    String // "first", "first.last", ...
+  mxOk       Boolean    @default(false)
+  smtpResult SmtpResult @default(unknown)
+  evidence   String? // URL where the address is publicly shown
+  confidence Confidence @default(guess)
+  checkedAt  DateTime   @default(now())
+
+  @@unique([personId, email])
+}
+
+model Match {
+  id         String   @id @default(cuid())
+  personId   String   @unique
+  person     Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+  score      Float // final 0–100 after AI re-rank
+  localScore Float // deterministic 0–100 overlap score
+  reason     String
+  createdAt  DateTime @default(now())
+}
+
+enum OutreachStatus {
+  drafted
+  sent
+  replied
+  meeting
+  rejected
+  no_reply
+}
+
+model Outreach {
+  id         String         @id @default(cuid())
+  personId   String         @unique
+  person     Person         @relation(fields: [personId], references: [id], onDelete: Cascade)
+  subject    String
+  body       String
+  tone       String         @default("direct")
+  status     OutreachStatus @default(drafted)
+  sentAt     DateTime?
+  followUpAt DateTime?
+  notes      String         @default("")
+  history    Json           @default("[]") // [{ status, at }]
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+}
+
+// Every model call is logged here so the app can show real ₹ cost.
+model AiCall {
+  id              String   @id @default(cuid())
+  purpose         String // "extract_profile" | "rank_matches" | "draft_email"
+  model           String
+  inputTokens     Int
+  outputTokens    Int
+  cacheReadTokens Int      @default(0)
+  costInr         Float
+  createdAt       DateTime @default(now())
+}

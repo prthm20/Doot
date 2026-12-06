@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Sealed letter: paper envelope with a vermilion wax seal -->
+  <rect x="6" y="14" width="52" height="36" rx="4" fill="#FAF7F2" stroke="#1C1917" stroke-width="3"/>
+  <path d="M8 17 L32 35 L56 17" fill="none" stroke="#1C1917" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="32" cy="35" r="8" fill="#D9480F"/>
+  <circle cx="32" cy="35" r="3.5" fill="none" stroke="#FAF7F2" stroke-width="1.5"/>
+</svg>
