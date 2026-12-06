@@ -12,13 +12,19 @@ It is modelled on mpped.com, aimed at startups instead of investment banks.
 
 > 🔒 **Safe by default.** **Send test to me** always goes to `TEST_RECIPIENT` (you). **Send to founder** emails the founder only when `ALLOW_REAL_SEND=true`, after a confirm dialog that shows the exact address. It never sends to `guess` addresses, never emails the same founder twice, and stops at `DAILY_SEND_CAP` emails a day.
 
-| Onboarding | Matches | Compose |
-| --- | --- | --- |
-| _screenshot: `/`_ | _screenshot: `/matches`_ | _screenshot: `/compose/…`_ |
+| Onboarding | Matches |
+| --- | --- |
+| ![Onboarding stepper](docs/screenshots/home.png) | ![Ranked matches with reasons](docs/screenshots/matches.png) |
 
-| Founder profile | Tracker | Methodology & cost |
-| --- | --- | --- |
-| _screenshot: `/people/…`_ | _screenshot: `/tracker`_ | _screenshot: `/methodology`_ |
+| Profile | Tracker |
+| --- | --- |
+| ![Profile: upload CV and edit](docs/screenshots/profile.png) | ![Outreach tracker](docs/screenshots/tracker.png) |
+
+| Methodology: dataset | Methodology: email confidence |
+| --- | --- |
+| ![Dataset stats](docs/screenshots/methodology.png) | ![Email confidence](docs/screenshots/email-confidence.png) |
+
+![Cost per 1,000 founders and AI usage log](docs/screenshots/cost.png)
 
 ---
 
