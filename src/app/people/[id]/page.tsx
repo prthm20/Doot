@@ -76,7 +76,9 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
             <>
               <p className="leading-relaxed">{person.match.reason}</p>
               <p className="mt-2 font-mono text-xs text-ink-3">
-                local overlap {person.match.localScore} · final {person.match.score} (70% AI, 30% local)
+                {person.match.reason.startsWith("Ranked on keyword overlap only")
+                  ? `local overlap ${person.match.localScore} · final ${person.match.score} (keyword overlap only)`
+                  : `local overlap ${person.match.localScore} · final ${person.match.score} (70% AI, 30% local)`}
               </p>
             </>
           ) : (

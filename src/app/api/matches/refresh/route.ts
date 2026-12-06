@@ -33,10 +33,13 @@ export async function POST() {
       .sort((a, b) => b.score - a.score || roleWeight(b.person.role) - roleWeight(a.person.role))
       .slice(0, SHORTLIST);
 
+    // Short refs ("f1".."f20") instead of long cuids: the model copies them back
+    // reliably, while a single mistyped cuid would silently lose that founder's reason.
+    const ref = (i: number) => `f${i + 1}`;
     const shortlist = scored
       .map(
-        ({ person: p, score, overlaps }) =>
-          `personId: ${p.id}
+        ({ person: p, score, overlaps }, i) =>
+          `personId: ${ref(i)}
 name: ${p.name} — ${p.role}, ${p.startup.name}
 company: ${p.startup.description} (${p.startup.sector} / ${p.startup.subSector}; ${p.startup.stage}; ${p.startup.city})
 tags: ${p.startup.tags.join(", ")}${p.startup.techStack.length ? `\ntech stack: ${p.startup.techStack.join(", ")}` : ""}
@@ -56,9 +59,9 @@ local overlap score: ${score} (matched: ${overlaps.join(", ") || "none"})`,
       maxTokens: 8000,
     });
 
-    const aiById = new Map(ranking.ranked.map((r) => [r.personId, r]));
-    const rows = scored.map(({ person, score }) => {
-      const ai = aiById.get(person.id);
+    const aiById = new Map(ranking.ranked.map((r) => [r.personId.trim().toLowerCase(), r]));
+    const rows = scored.map(({ person, score }, i) => {
+      const ai = aiById.get(ref(i).toLowerCase());
       return {
         sessionId,
         personId: person.id,
