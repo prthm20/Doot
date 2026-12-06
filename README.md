@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="src/app/icon.svg" width="56" alt="Doot — a sealed letter" />
+</p>
 
-## Getting Started
+# Doot (दूत)
 
-First, run the development server:
+**Your messenger to Indian founders.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+*Doot* is Sanskrit for "messenger". It is a cold-outreach tool for one specific job: getting an internship or early role at an Indian startup. You give it your background. It ranks 86 founders and leaders from 47 Indian startups, all checked against public sources, explains why each one fits you, finds their likely email honestly, drafts a short personal note, and tracks what happens next.
+
+It is modelled on mpped.com, aimed at startups instead of investment banks.
+
+> 🔒 **Test mode is permanent.** Every email goes to `TEST_RECIPIENT` (you). No code path emails a founder.
+
+| Onboarding | Matches | Compose |
+| --- | --- | --- |
+| _screenshot: `/`_ | _screenshot: `/matches`_ | _screenshot: `/compose/…`_ |
+
+| Founder profile | Tracker | Methodology & cost |
+| --- | --- | --- |
+| _screenshot: `/people/…`_ | _screenshot: `/tracker`_ | _screenshot: `/methodology`_ |
+
+---
+
+## The flow
+
+1. **Profile** (`/profile`): upload a CV as a PDF or paste text. The server extracts the text with `unpdf`, and a fast model turns it into education, companies, skills, interests and target roles. You edit everything before saving.
+2. **Matches** (`/matches`): a deterministic overlap score ranks all founders. The top 20 go to **one** fast-model call, which re-ranks them and writes a 1–2 sentence reason for each that names concrete overlaps. You can filter, search, and press `/` to focus search.
+3. **Founder** (`/people/[id]`): founder and company facts, every source URL, the match reason with its score breakdown, and the email candidates with `verified` / `likely` / `guess` badges.
+4. **Compose** (`/compose/[personId]`): a write-model draft under 120 words with one specific hook, one thing you built and one small ask. Switch tone, regenerate, edit, check the word count, save with `Ctrl+S`, **Send test to me**, then **Mark as sent** after you've sent it from your own inbox.
+5. **Tracker** (`/tracker`): status pipeline (drafted → sent → replied / meeting / rejected / no reply), status history, notes, follow-up dates, a **Follow-ups due** filter and CSV export.
+6. **Methodology** (`/methodology`): dataset stats, confidence distribution, **cost per 1,000 founders** computed from logged token usage, and the AI call log.
+
+## Setup
+
+Requirements: Node 20+, a free [Neon](https://neon.tech) Postgres database, an [AICredits](https://aicredits.in) API key, and a Gmail account with an [app password](https://myaccount.google.com/apppasswords).
+
+```powershell
+git clone <this repo>; cd doot
+npm i                       # also runs `prisma generate`
+copy .env.example .env      # then fill it in (see below)
+npx prisma db push          # create tables
+npx prisma db seed          # load 47 startups / 86 people + generate email candidates + MX checks
+npm run dev                 # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | What it is |
+| --- | --- |
+| `DATABASE_URL` | Neon **pooled** connection string (host contains `-pooler`), used at runtime |
+| `DIRECT_URL` | Neon **direct** connection string, used by `db push` and the seed |
+| `AICREDITS_API_KEY` | AICredits key |
+| `AI_BASE_URL` | `https://api.aicredits.in`, with **no** `/v1` (the SDK appends `/v1/messages`) |
+| `AI_MODEL_FAST` | `anthropic/claude-haiku-5.5`, for extraction and ranking |
+| `AI_MODEL_WRITE` | `anthropic/claude-sonnet-5.5`, for drafting |
+| `AI_EFFORT` | optional, default `low`; set it to empty to omit the `effort` parameter |
+| `SMTP_USER` / `SMTP_PASS` | Gmail address + app password |
+| `TEST_RECIPIENT` | **your** email; every send goes here |
+| `APP_PASSCODE` | optional; if set, the whole app sits behind a passcode (recommended on a public URL) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## SMTP verification (run locally)
 
-## Learn More
+MX lookups run inside the app. Checking an individual mailbox needs an SMTP conversation on **port 25**. Vercel and many home ISPs block outbound port 25, so this is a local script:
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+npm run verify:smtp -- --limit 10             # first 10 founders whose domain has MX
+npm run verify:smtp -- --domain signoz.io     # one company
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For each domain, the script connects to the lowest-priority MX host and sends `EHLO` / `MAIL FROM`. It then probes a random address: if the server accepts it, the domain is **catch-all** and individual results mean nothing. Otherwise it sends `RCPT TO` for each candidate and closes with `QUIT`, so nothing is ever sent. It pauses 3 seconds between domains and has no retries or parallelism. Results and confidence labels are written back to the database. If port 25 is blocked, the script says so and leaves the results as `unknown`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architecture
 
-## Deploy on Vercel
+```mermaid
+flowchart LR
+  subgraph Browser
+    UI[Next.js pages<br/>profile · matches · people · compose · tracker · methodology]
+  end
+  subgraph Server["Next.js server (Vercel)"]
+    RH[Route handlers<br/>/api/profile/extract · /api/matches/refresh<br/>/api/draft · /api/send · /api/tracker/export]
+    SA[Server actions<br/>saveProfile · saveDraft · setStatus]
+    AI["src/lib/ai.ts<br/>(only file that calls a model)"]
+    EF[src/lib/email-finder.ts<br/>patterns + MX]
+    M[src/lib/matching.ts<br/>local score]
+    ML[src/lib/mailer.ts<br/>to = TEST_RECIPIENT]
+  end
+  DB[(Neon Postgres<br/>Prisma)]
+  LLM[[AICredits proxy → Claude<br/>Haiku 5.5 · Sonnet 5.5]]
+  SMTP[[Gmail SMTP]]
+  Local[scripts/verify-smtp.ts<br/>runs on your machine, port 25]
+  Data[data/startups.json<br/>verified, sourced] -->|prisma db seed| DB
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+  UI --> RH & SA
+  RH --> AI --> LLM
+  RH --> M
+  RH --> ML --> SMTP
+  RH & SA --> DB
+  EF --> DB
+  AI -->|AiCall: tokens + ₹| DB
+  Local --> DB
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Code map**: `src/lib/ai.ts` (model calls), `prompts.ts` (all prompts), `schemas.ts` (zod schemas), `matching.ts`, `email-finder.ts`, `mailer.ts`, `prices.ts` / `costs.ts`. Pages live in `src/app/*`.
+
+## Cost estimate
+
+| Item | Per 1,000 founders |
+| --- | --- |
+| Ranking + reasons (Haiku, 1 call per 20 founders) | ≈ ₹11 |
+| Drafts (Sonnet, 1 per founder) | ≈ ₹940 |
+| Email finding (patterns + MX + SMTP, DIY) | ₹0 |
+| **Total** | **≈ ₹950** |
+
+These are estimates from typical token counts. Once you've used the app, `/methodology` replaces them with averages from the real logged usage. Profile extraction is a one-time cost of about ₹0.1. Drafting dominates the bill. Switching drafts to Haiku would cut the total by about 20×, at a cost in writing quality.
+
+## Limitations
+
+- **Dataset size.** There are 47 startups. Each was checked by hand on 6 Dec 2026, which rules out an automated, scaled crawl. Roles change; `verifiedAt` records when each was checked.
+- **Emails are inferred, never scraped or bought.** Many startups use Google Workspace or Microsoft 365. Microsoft often behaves as catch-all, so many addresses can only reach `likely`. Corporate mail domains can also differ from the website domain.
+- **SMTP checks need port 25.** They have to run locally, and some mail servers greylist or refuse unknown senders.
+- **Single user, no auth.** This is a personal tool. `APP_PASSCODE` gates a public deployment.
+- **The AI can be wrong.** Reasons and drafts are grounded only in stored facts and the user's profile, and are instructed not to invent anything. Still, **read every draft before you send it**.
+- **No sending to founders.** This is intentional. "Mark as sent" records an email you sent yourself.
+
+See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for the full write-up.
