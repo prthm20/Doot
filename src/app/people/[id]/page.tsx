@@ -95,8 +95,8 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
           <h2 className="mb-1 text-xl">Email candidates</h2>
           <p className="mb-4 text-sm text-ink-2">
             Generated from name patterns at <span className="font-mono">{startup.domain}</span>.{" "}
-            {mxOk ? "The domain accepts mail (MX found)." : "No MX records found — this domain may not receive mail."} None of
-            these were found in a database of personal emails.
+            {mxOk ? "The domain accepts mail (MX found)." : "No MX records found — this domain may not receive mail."} Doot
+            doesn&apos;t buy or scrape email databases.
           </p>
           <table className="w-full text-sm">
             <thead className="text-left text-xs uppercase tracking-wide text-ink-3">

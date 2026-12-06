@@ -11,13 +11,13 @@ import { db } from "./db";
 
 // Ordered from most to least common at Indian startups (rank 0 = our top guess).
 export const PATTERNS = [
-  { key: "first", build: (f: string, _l: string) => f },
+  { key: "first", build: (f: string) => f },
   { key: "first.last", build: (f: string, l: string) => `${f}.${l}` },
   { key: "firstlast", build: (f: string, l: string) => `${f}${l}` },
   { key: "f.last", build: (f: string, l: string) => `${f[0]}.${l}` },
   { key: "flast", build: (f: string, l: string) => `${f[0]}${l}` },
   { key: "first_last", build: (f: string, l: string) => `${f}_${l}` },
-  { key: "last", build: (_f: string, l: string) => l },
+  { key: "last", build: (_: string, l: string) => l },
 ] as const;
 
 /** "Aadit Palicha" -> { first: "aadit", last: "palicha" }. Strips accents and punctuation. */

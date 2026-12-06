@@ -17,21 +17,22 @@ For EVERY founder on the shortlist:
 - No generic praise ("innovative", "fast-growing", "exciting"). If the fit is weak, say plainly why.
 - Use the personId exactly as given.`;
 
-const TONE_GUIDE: Record<Tone, string> = {
-  direct: "Direct: get to the point in the first line; confident and brief.",
-  warm: "Warm: friendly and human, a little personal, still concise.",
-  technical: "Technical: lead with an engineering detail; speak builder to builder.",
-};
-
-export function draftEmailInstructions(tone: Tone) {
-  return `You write short cold emails from a student/early-career engineer to an Indian startup founder, asking for a conversation about an internship or role.
+// Stable across every draft (tone goes in the user message) so this block + the
+// sender profile after it form a cacheable prefix.
+export const DRAFT_EMAIL = `You write short cold emails from a student/early-career engineer to an Indian startup founder, asking for a conversation about an internship or role.
 Hard rules:
 - Under 120 words in the body. Subject under 8 words.
 - Plain text only. No markdown, no bullet points, no links unless they appear in the sender profile.
-- Open with a SPECIFIC hook about the founder's company (a product, a technical choice, a recent milestone from the facts given). Never invent facts.
+- Open with a SPECIFIC hook about the founder's company (a product, a technical choice, a recent milestone from the facts given). Never invent facts about the company or the sender.
 - Mention ONE concrete thing the sender has built that is relevant to this company.
 - End with ONE small, clear ask: a 15-minute chat, or whether they take interns/new grads.
 - No flattery clichés ("I'm a huge fan", "I hope this finds you well", "revolutionising", "passionate").
 - Address the founder by first name. Sign off with the sender's first name only.
-Tone — ${TONE_GUIDE[tone]}`;
-}
+
+The sender's profile follows.`;
+
+export const TONE_GUIDE: Record<Tone, string> = {
+  direct: "Direct: get to the point in the first line; confident and brief.",
+  warm: "Warm: friendly and human, a little personal, still concise.",
+  technical: "Technical: lead with an engineering detail; speak builder to builder.",
+};
