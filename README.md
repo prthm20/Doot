@@ -16,6 +16,10 @@ It is modelled on mpped.com, aimed at startups instead of investment banks.
 | --- | --- |
 | ![Onboarding stepper](docs/screenshots/home.png) | ![Ranked matches with reasons](docs/screenshots/matches.png) |
 
+| Founder | Compose |
+| --- | --- |
+| ![Founder page with sources and email candidates](docs/screenshots/founder.png) | ![Compose with tone, test send and send to founder](docs/screenshots/compose.png) |
+
 | Profile | Tracker |
 | --- | --- |
 | ![Profile: upload CV and edit](docs/screenshots/profile.png) | ![Outreach tracker](docs/screenshots/tracker.png) |
