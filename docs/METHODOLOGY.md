@@ -110,7 +110,7 @@ The table above is the estimate. **The `/methodology` page recomputes it from re
 - **Emails are inferred.** Catch-all domains (common with Microsoft 365) cap many addresses at `likely`. Some companies use a mail domain that differs from their website domain. SMTP checks need port 25, which rules them out on Vercel and some ISPs. Some servers greylist or refuse unknown senders, which leaves the result `unknown`.
 - **Keyword matching is shallow.** The local score relies on tag overlap, and synonyms beyond simple containment are missed. The AI re-rank partly makes up for this. Embeddings would be the next step if the dataset grew.
 - **The AI can still be wrong.** Prompts restrict the model to stored facts, and every draft is editable. The user must read before sending.
-- **Single user, no accounts.** That's deliberate for a personal tool. `APP_PASSCODE` protects a public deployment.
+- **No accounts.** Data is separated per browser by an anonymous session cookie instead of sign-up. Clearing cookies starts over. `APP_PASSCODE` can optionally protect a public deployment.
 - **Real sending is opt-in and guarded.** It is off by default. When on, it is one email per founder, only to `verified`/`likely` addresses, with a confirm dialog and a daily cap, so a bad guess or a stray click can't spam anyone or hurt the sender's Gmail reputation.
 
 ## Beyond the product

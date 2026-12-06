@@ -48,7 +48,7 @@ Each browser gets its own anonymous session (a cookie), so every visitor has the
 Requirements: Node 20+, a free [Neon](https://neon.tech) Postgres database, an [AICredits](https://aicredits.in) API key, and a Gmail account with an [app password](https://myaccount.google.com/apppasswords).
 
 ```powershell
-git clone <this repo>; cd doot
+git clone https://github.com/prthm20/Doot.git; cd Doot
 npm i                       # also runs `prisma generate`
 copy .env.example .env      # then fill it in (see below)
 npx prisma db push          # create tables
@@ -71,7 +71,7 @@ npm run dev                 # http://localhost:3000
 | `TEST_RECIPIENT` | **your** email; every **test** send goes here |
 | `ALLOW_REAL_SEND` | `true` enables **Send to founder**; anything else keeps it off (default off) |
 | `DAILY_SEND_CAP` | optional, default `20`; max real emails per day |
-| `APP_PASSCODE` | optional; if set, the whole app sits behind a passcode (recommended on a public URL) |
+| `APP_PASSCODE` | optional; if set, the whole app sits behind a passcode. Leave empty for an open demo |
 
 ## SMTP verification (run locally)
 
@@ -92,7 +92,8 @@ flowchart LR
     UI[Next.js pages<br/>profile · matches · people · compose · tracker · methodology]
   end
   subgraph Server["Next.js server (Vercel)"]
-    RH[Route handlers<br/>/api/profile/extract · /api/matches/refresh<br/>/api/draft · /api/send · /api/tracker/export]
+    MW[middleware.ts<br/>anonymous doot_sid session cookie]
+    RH[Route handlers<br/>/api/profile/extract · /api/matches/refresh<br/>/api/draft · /api/send · /api/send-real<br/>/api/tracker/export]
     SA[Server actions<br/>saveProfile · saveDraft · setStatus]
     AI["src/lib/ai.ts<br/>(only file that calls a model)"]
     EF[src/lib/email-finder.ts<br/>patterns + MX]
@@ -105,7 +106,7 @@ flowchart LR
   Local[scripts/verify-smtp.ts<br/>runs on your machine, port 25]
   Data[data/startups.json<br/>verified, sourced] -->|prisma db seed| DB
 
-  UI --> RH & SA
+  UI --> MW --> RH & SA
   RH --> AI --> LLM
   RH --> M
   RH --> ML --> SMTP
@@ -133,8 +134,8 @@ These are estimates from typical token counts. Once you've used the app, `/metho
 - **Dataset size.** There are 47 startups. Each was checked by hand on 6 Dec 2026, which rules out an automated, scaled crawl. Roles change; `verifiedAt` records when each was checked.
 - **Emails are inferred, never scraped or bought.** Many startups use Google Workspace or Microsoft 365. Microsoft often behaves as catch-all, so many addresses can only reach `likely`. Corporate mail domains can also differ from the website domain.
 - **SMTP checks need port 25.** They have to run locally, and some mail servers greylist or refuse unknown senders.
-- **Single user, no auth.** This is a personal tool. `APP_PASSCODE` gates a public deployment.
+- **No accounts.** Each browser gets an anonymous session cookie, so visitors never see each other's data, but clearing cookies or switching browsers starts a fresh, empty session. `APP_PASSCODE` can optionally gate a public deployment.
 - **The AI can be wrong.** Reasons and drafts are grounded only in stored facts and the user's profile, and are instructed not to invent anything. Still, **read every draft before you send it**.
-- **No sending to founders.** This is intentional. "Mark as sent" records an email you sent yourself.
+- **Real sending is off by default.** **Send to founder** needs `ALLOW_REAL_SEND=true`, never targets `guess` addresses, and is capped per day. "Mark as sent" records an email you sent yourself from Gmail.
 
 See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for the full write-up.
