@@ -1,0 +1,1283 @@
+{
+  "_meta": {
+    "verifiedAt": "2026-12-06",
+    "method": "Manual web research of public pages only (company about/team pages, YC company pages, reputable press). Every startup and person carries sourceUrls. People whose current role could not be confirmed were left out. techStack is filled only where a public open-source repo or engineering blog shows it; otherwise it is empty. No emails are stored here — candidates are generated and checked by the email-finding pipeline.",
+    "excluded": [
+      "Portkey — acquired by Palo Alto Networks (May 2026)",
+      "Rocket.new (DhiWise) — announced shutdown on 31 Dec 2026",
+      "Freshworks — founder exited in Dec 2025; now US-led",
+      "Plivo — headquartered in the US"
+    ]
+  },
+  "startups": [
+    {
+      "name": "Postman",
+      "domain": "postman.com",
+      "website": "https://www.postman.com",
+      "sector": "Dev tools",
+      "subSector": "API platform",
+      "stage": "Growth",
+      "city": "Bengaluru / San Francisco",
+      "foundedYear": 2014,
+      "description": "API development and collaboration platform used by millions of developers; started as a Chrome extension in Bengaluru.",
+      "tags": ["api", "developer tools", "collaboration", "saas", "b2b", "testing"],
+      "techStack": ["JavaScript", "Node.js", "Electron"],
+      "sourceUrls": ["https://www.postman.com/resources/latest-news", "https://en.wikipedia.org/wiki/Postman_(software)"],
+      "people": [
+        {
+          "name": "Abhinav Asthana",
+          "role": "Co-founder & CEO",
+          "bio": "Started Postman as a side project to fix API testing pain; has led it as CEO since 2014. Previously founder-CTO at TeliportMe.",
+          "sourceUrls": ["https://review.firstround.com/podcast/from-chrome-extension-to-5b-platform-postmans-journey-abhinav-asthana-co-founder-ceo/", "https://en.wikipedia.org/wiki/Postman_(software)"]
+        },
+        {
+          "name": "Ankit Sobti",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Postman with former TeliportMe colleagues and leads technology as CTO.",
+          "sourceUrls": ["https://www.postman.com/resources/latest-news", "https://en.wikipedia.org/wiki/Postman_(software)"]
+        }
+      ]
+    },
+    {
+      "name": "BrowserStack",
+      "domain": "browserstack.com",
+      "website": "https://www.browserstack.com",
+      "sector": "Dev tools",
+      "subSector": "Testing infrastructure",
+      "stage": "Growth",
+      "city": "Mumbai",
+      "foundedYear": 2011,
+      "description": "Cloud platform for testing web and mobile apps on thousands of real browsers and devices.",
+      "tags": ["testing", "developer tools", "cloud", "infrastructure", "saas", "b2b"],
+      "techStack": [],
+      "sourceUrls": ["https://www.browserstack.com/company/fact-sheet", "https://en.wikipedia.org/wiki/BrowserStack"],
+      "people": [
+        {
+          "name": "Ritesh Arora",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Bombay alumnus; co-founded BrowserStack in 2011 while working on a consulting project and has led it as CEO since.",
+          "sourceUrls": ["https://www.browserstack.com/company/leadership/ritesh-arora", "https://en.wikipedia.org/wiki/Ritesh_Arora"]
+        },
+        {
+          "name": "Nakul Aggarwal",
+          "role": "Co-founder & CTO",
+          "bio": "IIT Bombay alumnus; heads BrowserStack's technology strategy and vision as CTO.",
+          "sourceUrls": ["https://www.browserstack.com/company/fact-sheet", "https://india.entrepreneur.com/news-and-trends/browserstack-announces-usd-125-mn-esop-and-share-buyback/501794"]
+        }
+      ]
+    },
+    {
+      "name": "Hasura",
+      "domain": "hasura.io",
+      "website": "https://hasura.io",
+      "sector": "Dev tools",
+      "subSector": "Data APIs / GraphQL",
+      "stage": "Series C",
+      "city": "Bengaluru / San Francisco",
+      "foundedYear": 2017,
+      "description": "Open-source GraphQL engine that gives instant APIs over databases; its team also builds PromptQL for AI over enterprise data.",
+      "tags": ["graphql", "api", "open source", "postgres", "developer tools", "ai", "data"],
+      "techStack": ["Haskell", "Rust", "TypeScript", "PostgreSQL"],
+      "sourceUrls": ["https://analyticsindiamag.com/ai-features/why-hasuras-entry-into-the-unicorn-is-a-major-milestone-for-indias-open-source-ecosystem", "https://graphql.org/conf/speakers/tanmaig"],
+      "people": [
+        {
+          "name": "Tanmai Gopal",
+          "role": "Co-founder, Hasura; CEO, PromptQL",
+          "bio": "Co-founded Hasura and helped create the Hasura GraphQL Engine; since late 2024 leads PromptQL, an AI data-agent product from the Hasura team.",
+          "sourceUrls": ["https://graphql.org/conf/speakers/tanmaig", "https://www.ai.engineer/speakers/tanmai-gopal"]
+        }
+      ]
+    },
+    {
+      "name": "Razorpay",
+      "domain": "razorpay.com",
+      "website": "https://razorpay.com",
+      "sector": "Fintech",
+      "subSector": "Payments infrastructure",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2014,
+      "description": "Full-stack payments and banking platform for Indian businesses; preparing for an IPO.",
+      "tags": ["payments", "fintech", "api", "b2b", "banking", "upi"],
+      "techStack": [],
+      "sourceUrls": ["https://razorpay.com/investor-relations/governance", "https://razorpay.com/newsroom/leadership-team/"],
+      "people": [
+        {
+          "name": "Harshil Mathur",
+          "role": "Co-founder & CEO",
+          "bio": "Chairman, Whole-time Director and CEO of Razorpay; with the company since its founding.",
+          "sourceUrls": ["https://razorpay.com/investor-relations/governance", "https://www.businesstoday.in/magazine/interview/story/co-founder-and-ceo-of-razorpay-on-why-its-never-okay-to-be-second-546897-2026-08-03"]
+        },
+        {
+          "name": "Shashank Kumar",
+          "role": "Co-founder & Managing Director",
+          "bio": "Was Razorpay's CTO until 2022, then became Managing Director as the company grew into a broader financial platform.",
+          "sourceUrls": ["https://razorpay.com/investor-relations/governance", "https://yourstory.com/2022/06/razorpay-co-founder-shashank-kumar-md-murali-brahmadesam-cto/amp"]
+        }
+      ]
+    },
+    {
+      "name": "Zerodha",
+      "domain": "zerodha.com",
+      "website": "https://zerodha.com",
+      "sector": "Fintech",
+      "subSector": "Stockbroking",
+      "stage": "Bootstrapped",
+      "city": "Bengaluru",
+      "foundedYear": 2010,
+      "description": "India's largest stockbroker, bootstrapped and profitable, known for a small in-house tech team and open-source work.",
+      "tags": ["fintech", "trading", "investing", "open source", "consumer", "bootstrapped"],
+      "techStack": ["Go", "Python", "PostgreSQL", "Vue"],
+      "sourceUrls": ["https://zerodha.com/z-connect/business-updates/welcome-to-the-back-office", "https://yourstory.com/2026/08/zerodha-marks-16-years-with-steady-profits"],
+      "people": [
+        {
+          "name": "Nithin Kamath",
+          "role": "Founder & CEO",
+          "bio": "Founded Zerodha in 2010 and still runs it as CEO; writes publicly about markets and building a bootstrapped company.",
+          "sourceUrls": ["https://zerodha.com/z-connect/author/nithin-kamath", "https://yourstory.com/2026/08/zerodha-marks-16-years-with-steady-profits"]
+        },
+        {
+          "name": "Kailash Nadh",
+          "role": "CTO",
+          "bio": "Leads all technology at Zerodha, from customer-facing products to infrastructure; a prominent open-source advocate.",
+          "sourceUrls": ["https://zerodha.com/z-connect/business-updates/welcome-to-the-back-office"]
+        }
+      ]
+    },
+    {
+      "name": "Appsmith",
+      "domain": "appsmith.com",
+      "website": "https://www.appsmith.com",
+      "sector": "Dev tools",
+      "subSector": "Low-code internal tools",
+      "stage": "Series B",
+      "city": "Bengaluru / San Francisco",
+      "foundedYear": 2019,
+      "description": "Open-source low-code platform for building internal tools and admin panels.",
+      "tags": ["low-code", "open source", "internal tools", "developer tools", "saas", "b2b"],
+      "techStack": ["Java", "Spring", "React", "TypeScript", "MongoDB"],
+      "sourceUrls": ["https://accel.com/news/supporting-engineers-app-development-our-investment-in-appsmith", "https://www.sacra.com/research/abhishek-nayak-appsmith-open-source-internal-tools"],
+      "people": [
+        {
+          "name": "Abhishek Nayak",
+          "role": "Co-founder & CEO",
+          "bio": "Serial founder (Gharpay, Clink) and former Accel EIR; leads Appsmith as CEO.",
+          "sourceUrls": ["https://www.sacra.com/research/abhishek-nayak-appsmith-open-source-internal-tools"]
+        },
+        {
+          "name": "Arpit Mohan",
+          "role": "Co-founder & CTO",
+          "bio": "Backend engineer who came up with Appsmith's original idea of building UIs faster than hand-written HTML/CSS.",
+          "sourceUrls": ["https://app.dealroom.co/companies/appsmith"]
+        },
+        {
+          "name": "Nikhil Nandagopal",
+          "role": "Co-founder & CPO",
+          "bio": "Leads product at Appsmith; has spoken publicly about the internal-tools category.",
+          "sourceUrls": ["https://www.heavybit.com/library/podcasts/jamstack-radio/ep-104-internal-tools-with-nikhil-nandagopal-of-appsmith"]
+        }
+      ]
+    },
+    {
+      "name": "SigNoz",
+      "domain": "signoz.io",
+      "website": "https://signoz.io",
+      "sector": "Dev tools",
+      "subSector": "Observability",
+      "stage": "Seed",
+      "city": "Bengaluru / San Francisco",
+      "foundedYear": 2021,
+      "description": "Open-source, OpenTelemetry-native observability platform (logs, metrics, traces) — an alternative to Datadog. YC W21.",
+      "tags": ["observability", "open source", "opentelemetry", "devops", "infrastructure", "monitoring"],
+      "techStack": ["Go", "React", "TypeScript", "ClickHouse"],
+      "sourceUrls": ["https://www.ycombinator.com/companies/signoz", "https://signoz.io/about-us/"],
+      "people": [
+        {
+          "name": "Pranay Prateek",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Madras alumnus and ex-Microsoft; co-founded SigNoz through YC W21.",
+          "sourceUrls": ["https://www.ycombinator.com/companies/signoz", "https://signoz.io/about-us/"]
+        },
+        {
+          "name": "Ankit Nayan",
+          "role": "Co-founder & CTO",
+          "bio": "Leads engineering at SigNoz.",
+          "sourceUrls": ["https://signoz.io/about-us/", "https://techcrunch.com/2023/09/28/open-source-datadog-rival-signoz-lands-on-the-cloud-with-6-5m-investment"]
+        }
+      ]
+    },
+    {
+      "name": "Groww",
+      "domain": "groww.in",
+      "website": "https://groww.in",
+      "sector": "Fintech",
+      "subSector": "Investing platform",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2016,
+      "description": "Consumer investing app for stocks and mutual funds; listed on Indian exchanges.",
+      "tags": ["fintech", "investing", "consumer", "mobile", "trading"],
+      "techStack": [],
+      "sourceUrls": ["https://groww.in/blog/about-groww-founders-journey-investors-and-more", "https://www.outlookbusiness.com/start-up/news/groww-ceo-lalit-keshre-joins-indias-billionaire-club-after-blockbuster-ipo-debut"],
+      "people": [
+        {
+          "name": "Lalit Keshre",
+          "role": "Co-founder & CEO",
+          "bio": "Leads all aspects of Groww's business, especially product and customer experience.",
+          "sourceUrls": ["https://groww.in/blog/about-groww-founders-journey-investors-and-more"]
+        },
+        {
+          "name": "Neeraj Singh",
+          "role": "Co-founder & CTO",
+          "bio": "Heads product development and customer research at Groww.",
+          "sourceUrls": ["https://groww.in/blog/about-groww-founders-journey-investors-and-more"]
+        }
+      ]
+    },
+    {
+      "name": "Sarvam AI",
+      "domain": "sarvam.ai",
+      "website": "https://www.sarvam.ai",
+      "sector": "AI",
+      "subSector": "Foundation models (Indic)",
+      "stage": "Series A",
+      "city": "Bengaluru",
+      "foundedYear": 2023,
+      "description": "Builds full-stack generative AI for India — Indic-language LLMs, speech models and an AI platform for enterprises and government.",
+      "tags": ["ai", "llm", "indic languages", "speech", "machine learning", "sovereign ai"],
+      "techStack": [],
+      "sourceUrls": ["https://www.sarvam.ai/about-us", "https://www.businesstoday.in/technology/news/story/meet-the-minds-behind-sarvam-ai-how-pratyush-kumar-and-vivek-raghavan-are-building-indias-sovereign-ai-stack-515472-2026-02-10"],
+      "people": [
+        {
+          "name": "Pratyush Kumar",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Bombay and ETH Zurich PhD; led India's open-source AI efforts for Indian languages before co-founding Sarvam.",
+          "sourceUrls": ["https://www.sarvam.ai/about-us", "https://www.digit.in/news/general/who-is-pratyush-kumar-how-sarvam-ai-is-outpacing-google-gemini-and-chatgpt-in-india-under-his-leadership.html"]
+        },
+        {
+          "name": "Vivek Raghavan",
+          "role": "Co-founder",
+          "bio": "Helped build India's digital public infrastructure, including Aadhaar authentication; CMU PhD.",
+          "sourceUrls": ["https://www.sarvam.ai/about-us", "https://www.freepressjournal.in/business/who-is-vivek-raghavan-the-sarvam-ai-co-founder-named-among-times-100-most-influential-leaders-in-ai"]
+        }
+      ]
+    },
+    {
+      "name": "Composio",
+      "domain": "composio.dev",
+      "website": "https://composio.dev",
+      "sector": "AI",
+      "subSector": "AI agent infrastructure",
+      "stage": "Series A",
+      "city": "Bengaluru / San Francisco",
+      "foundedYear": 2023,
+      "description": "Integration and tool-calling layer that lets AI agents act across hundreds of apps.",
+      "tags": ["ai", "agents", "developer tools", "api", "integrations", "llm"],
+      "techStack": ["Python", "TypeScript"],
+      "sourceUrls": ["https://lsvp.com/stories/investing-in-composio-building-the-backbone-of-ai-agent-intelligence/", "https://yourstory.com/ai-story/composio-funding-round-raises-29m-led-by-lightspeed-venture-partners"],
+      "people": [
+        {
+          "name": "Soham Ganatra",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Bombay 2017 batch; co-founded Composio in 2023 with his batchmate and former roommate.",
+          "sourceUrls": ["https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/"]
+        },
+        {
+          "name": "Karan Vaidya",
+          "role": "Co-founder",
+          "bio": "IIT Bombay 2017 batch; co-founded Composio and helped raise its $25M Series A led by Lightspeed.",
+          "sourceUrls": ["https://analyticsindiamag.com/it-services/iit-bombay-duo-builds-platform-to-create-devin-like-ai-agents-effortlessly/", "https://india.entrepreneur.com/news-and-trends/composio-raises-usd-25-mn-from-lightspeed-to-advance/494938"]
+        }
+      ]
+    },
+    {
+      "name": "Atlan",
+      "domain": "atlan.com",
+      "website": "https://atlan.com",
+      "sector": "SaaS",
+      "subSector": "Data catalog / governance",
+      "stage": "Series C",
+      "city": "Delhi / New York",
+      "foundedYear": 2019,
+      "description": "Active metadata and data-governance platform — a control plane for data and AI teams.",
+      "tags": ["data", "metadata", "governance", "saas", "b2b", "ai"],
+      "techStack": [],
+      "sourceUrls": ["https://techcrunch.com/2024/05/08/atlan-scores-105m-for-its-data-control-plane-as-llms-boost-importance-of-data", "https://atlan.com/authors/prukalpa-sankar.md"],
+      "people": [
+        {
+          "name": "Prukalpa Sankar",
+          "role": "Co-founder & Co-CEO",
+          "bio": "Co-founded SocialCops in 2013 and then Atlan; NTU Singapore alumna.",
+          "sourceUrls": ["https://atlan.com/authors/prukalpa-sankar.md", "https://www.ntu.edu.sg/alumni/alumni-stories-news/detail/ntu-bus-ride-led-to-global-data-company"]
+        },
+        {
+          "name": "Varun Banka",
+          "role": "Co-founder & Co-CEO",
+          "bio": "Co-founded SocialCops and Atlan with Prukalpa Sankar.",
+          "sourceUrls": ["https://techcrunch.com/2021/05/25/atlan-raises-16m-led-by-insight-partners-to-build-a-collaboration-hub-for-data-driven-teams"]
+        }
+      ]
+    },
+    {
+      "name": "Chargebee",
+      "domain": "chargebee.com",
+      "website": "https://www.chargebee.com",
+      "sector": "SaaS",
+      "subSector": "Subscription billing",
+      "stage": "Growth",
+      "city": "Chennai",
+      "foundedYear": 2011,
+      "description": "Subscription billing and revenue growth management for SaaS and subscription businesses.",
+      "tags": ["billing", "saas", "b2b", "fintech", "subscriptions", "api"],
+      "techStack": [],
+      "sourceUrls": ["https://www.chargebee.com/about"],
+      "people": [
+        {
+          "name": "Krish Subramanian",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Chargebee in Chennai in 2011 and has led it as CEO since.",
+          "sourceUrls": ["https://www.chargebee.com/about", "https://www.chargebee.com/blog/author/krish/"]
+        }
+      ]
+    },
+    {
+      "name": "Juspay",
+      "domain": "juspay.io",
+      "website": "https://juspay.io",
+      "sector": "Fintech",
+      "subSector": "Payments orchestration",
+      "stage": "Series D",
+      "city": "Bengaluru",
+      "foundedYear": 2012,
+      "description": "Payments orchestration and infrastructure behind many Indian apps and banks; known for functional programming (Haskell, PureScript).",
+      "tags": ["payments", "fintech", "upi", "infrastructure", "open source", "b2b"],
+      "techStack": ["Haskell", "PureScript", "Rust"],
+      "sourceUrls": ["https://juspay.io/about.md", "https://www.outlookbusiness.com/news/softbank-backed-juspay-raises-60-mn-in-series-d-from-kedaara-capital-others"],
+      "people": [
+        {
+          "name": "Vimal Kumar",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Juspay and leads it as CEO.",
+          "sourceUrls": ["https://juspay.io/about.md", "https://thefintechtimes.com/behind-the-idea-juspay/"]
+        },
+        {
+          "name": "Sheetal Lalwani",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Juspay and runs operations as COO.",
+          "sourceUrls": ["https://juspay.io/about.md"]
+        }
+      ]
+    },
+    {
+      "name": "Cashfree Payments",
+      "domain": "cashfree.com",
+      "website": "https://www.cashfree.com",
+      "sector": "Fintech",
+      "subSector": "Payments & payouts",
+      "stage": "Series C",
+      "city": "Bengaluru",
+      "foundedYear": 2015,
+      "description": "Payments, payouts and cross-border infrastructure for Indian businesses; started by solving cash-on-delivery problems.",
+      "tags": ["payments", "fintech", "api", "b2b", "payouts", "upi"],
+      "techStack": [],
+      "sourceUrls": ["https://www.cashfree.com/en/presskit/", "https://www.businesstoday.in/entrepreneurship/start-up/story/from-solving-cod-problems-to-powering-300-million-transactions-worth-billions-a-month-the-journey-of-cashfree-payments-490676-2025-08-22"],
+      "people": [
+        {
+          "name": "Akash Sinha",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Cashfree in 2015; leads the company as CEO.",
+          "sourceUrls": ["https://www.cashfree.com/en/presskit/"]
+        },
+        {
+          "name": "Reeju Datta",
+          "role": "Co-founder",
+          "bio": "Co-founded Cashfree in 2015 with Akash Sinha.",
+          "sourceUrls": ["https://www.cashfree.com/en/presskit/", "https://india.entrepreneur.com/news-and-trends/cashfree-payments-announces-esop-buyback-for-over-400/502067"]
+        }
+      ]
+    },
+    {
+      "name": "Hoppscotch",
+      "domain": "hoppscotch.io",
+      "website": "https://hoppscotch.io",
+      "sector": "Dev tools",
+      "subSector": "API development",
+      "stage": "Seed",
+      "city": "Kerala (remote)",
+      "foundedYear": 2019,
+      "description": "Open-source API development ecosystem — a lightweight alternative to Postman and Insomnia, with 60k+ GitHub stars.",
+      "tags": ["api", "open source", "developer tools", "testing", "web"],
+      "techStack": ["TypeScript", "Vue", "Node.js", "PostgreSQL"],
+      "sourceUrls": ["https://company.hoppscotch.io/creating-hoppscotch", "https://venturebeat.com/business/how-hoppscotch-is-building-an-open-source-api-development-ecosystem"],
+      "people": [
+        {
+          "name": "Liyas Thomas",
+          "role": "Founder & CEO",
+          "bio": "Started Hoppscotch (originally Postwoman) as a side project from Kerala in 2019; it went viral on dev.to and raised a seed round led by OSS Capital.",
+          "githubUrl": "https://github.com/liyasthomas",
+          "sourceUrls": ["https://dev.to/craft-of-open-source/hoppscotch-with-founder-and-ceo-liyas-thomas", "https://github.com/sponsors/liyasthomas"]
+        }
+      ]
+    },
+    {
+      "name": "Keploy",
+      "domain": "keploy.io",
+      "website": "https://keploy.io",
+      "sector": "Dev tools",
+      "subSector": "API testing",
+      "stage": "Seed",
+      "city": "Delhi NCR",
+      "foundedYear": null,
+      "description": "Open-source tool that generates API tests and mocks from real traffic.",
+      "tags": ["testing", "open source", "api", "developer tools", "ebpf"],
+      "techStack": ["Go", "eBPF"],
+      "sourceUrls": ["https://keploy.io/about/", "https://inc42.com/company/keploy/people/"],
+      "people": [
+        {
+          "name": "Shubham Jain",
+          "role": "Co-founder",
+          "bio": "Co-founded Keploy and maintains its API testing platform.",
+          "sourceUrls": ["https://keploy.io/about/", "https://testguild.com/podcast/a486-shubham/"]
+        },
+        {
+          "name": "Neha Gupta",
+          "role": "Co-founder",
+          "bio": "Co-founded Keploy; previously a platform product manager at FarEye.",
+          "sourceUrls": ["https://keploy.io/about/", "https://inc42.com/company/keploy/people/"]
+        }
+      ]
+    },
+    {
+      "name": "TrueFoundry",
+      "domain": "truefoundry.com",
+      "website": "https://www.truefoundry.com",
+      "sector": "AI",
+      "subSector": "ML / LLM ops",
+      "stage": "Series A",
+      "city": "Bengaluru / San Francisco",
+      "foundedYear": 2021,
+      "description": "Cloud-agnostic platform to deploy and scale ML models and LLM apps on Kubernetes, including an AI gateway.",
+      "tags": ["ai", "mlops", "kubernetes", "infrastructure", "llm", "devops"],
+      "techStack": [],
+      "sourceUrls": ["https://www.truefoundry.com/about", "https://techcrunch.com/2025/02/06/intel-capital-fuels-truefoundrys-19m-funding-to-help-boost-ai-deployments-at-scale"],
+      "people": [
+        {
+          "name": "Nikunj Bajaj",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Kharagpur and UC Berkeley; led ML for a flagship conversational AI product at Facebook. Earlier co-founded EntHire (acquired by Info Edge).",
+          "sourceUrls": ["https://www.truefoundry.com/about"]
+        },
+        {
+          "name": "Abhishek Choudhary",
+          "role": "Co-founder & CTO",
+          "bio": "IIT Kharagpur; was a Senior Staff Engineer in infrastructure at Meta before TrueFoundry.",
+          "sourceUrls": ["https://www.truefoundry.com/about"]
+        },
+        {
+          "name": "Anuraag Gutgutia",
+          "role": "Co-founder & COO",
+          "bio": "IIT Kharagpur; previously VP of Portfolio Management at WorldQuant.",
+          "sourceUrls": ["https://www.truefoundry.com/about"]
+        }
+      ]
+    },
+    {
+      "name": "Emergent",
+      "domain": "emergent.sh",
+      "website": "https://emergent.sh",
+      "sector": "AI",
+      "subSector": "AI app builder",
+      "stage": "Series C",
+      "city": "Bengaluru / San Francisco",
+      "foundedYear": null,
+      "description": "Agentic platform that lets non-technical users build full-stack apps through conversation; became a unicorn in 2026. YC-backed.",
+      "tags": ["ai", "agents", "developer tools", "no-code", "llm", "full-stack"],
+      "techStack": [],
+      "sourceUrls": ["https://www.ycombinator.com/companies/emergent", "https://inc42.com/buzz/emergent-joins-unicorn-club-after-raising-130-mn-at-1-5-bn-valuation/"],
+      "people": [
+        {
+          "name": "Mukund Jha",
+          "role": "Co-founder & CEO",
+          "bio": "Former co-founder and CTO of Dunzo; ex-Google intern. Leads Emergent as CEO.",
+          "sourceUrls": ["https://www.ycombinator.com/companies/emergent", "https://itwire.com/business-it-news/data/video-interview-emergent-ceo-mukund-jha-on-the-stunning-year-old-unicorn-that-lets-you-build-websites-and-apps-with-cutting-edge-ai"]
+        },
+        {
+          "name": "Madhav Jha",
+          "role": "Co-founder & CTO",
+          "bio": "Mukund's twin; an academic with a doctorate who leads Emergent's technology.",
+          "sourceUrls": ["https://www.ycombinator.com/companies/emergent"]
+        }
+      ]
+    },
+    {
+      "name": "Smallest.ai",
+      "domain": "smallest.ai",
+      "website": "https://smallest.ai",
+      "sector": "AI",
+      "subSector": "Voice AI",
+      "stage": "Series A",
+      "city": "Bengaluru / San Francisco",
+      "foundedYear": 2023,
+      "description": "Real-time conversational voice agents and speech models for enterprises (customers include RingCentral and Truecaller).",
+      "tags": ["ai", "voice", "speech", "llm", "real-time", "b2b"],
+      "techStack": [],
+      "sourceUrls": ["https://analyticsindiamag.com/ai-news/smallest-ai-raises-13-mn-to-build-real-time-voice-ai", "https://yourstory.com/2025/10/saas-startup-smallestai-secures-8m-in-seed-funding-sierra-ventures"],
+      "people": [
+        {
+          "name": "Sudarshan Kamath",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Guwahati alumnus and ex-Bosch engineer; co-founded Smallest.ai in 2023.",
+          "sourceUrls": ["https://analyticsindiamag.com/ai-news/smallest-ai-raises-13-mn-to-build-real-time-voice-ai", "https://india.entrepreneur.com/business-news/smallest-ai-raises-usd-13-mn-in-series-a-funding-led-by-seligman-ventures"]
+        },
+        {
+          "name": "Akshat Mandloi",
+          "role": "Co-founder",
+          "bio": "IIT Guwahati alumnus and ex-Bosch engineer; co-founded Smallest.ai.",
+          "sourceUrls": ["https://india.entrepreneur.com/business-news/smallest-ai-raises-usd-13-mn-in-series-a-funding-led-by-seligman-ventures"]
+        }
+      ]
+    },
+    {
+      "name": "Bolna",
+      "domain": "bolna.ai",
+      "website": "https://bolna.ai",
+      "sector": "AI",
+      "subSector": "Voice AI orchestration",
+      "stage": "Seed",
+      "city": "Bengaluru",
+      "foundedYear": 2024,
+      "description": "Voice-AI orchestration platform for building, testing and monitoring multilingual voice agents in Indian languages. YC F25.",
+      "tags": ["ai", "voice", "agents", "indic languages", "infrastructure", "b2b"],
+      "techStack": ["Python"],
+      "sourceUrls": ["https://www.ycombinator.com/companies/bolna-ai", "https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/"],
+      "people": [
+        {
+          "name": "Maitreya Wagh",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Delhi graduate; previously at Bain & Company and Probo. YC rejected Bolna five times before accepting it.",
+          "sourceUrls": ["https://www.ycombinator.com/companies/bolna-ai", "https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/"]
+        },
+        {
+          "name": "Prateek Sachan",
+          "role": "Co-founder & CTO",
+          "bio": "Engineer who worked at Zomato, BrowserStack and Atlassian before co-founding Bolna.",
+          "sourceUrls": ["https://www.ycombinator.com/companies/bolna-ai", "https://yourstory.com/2025/11/bengaluru-startup-bolna-ai-voice-infrastructure-enterprises-indian-languages"]
+        }
+      ]
+    },
+    {
+      "name": "Zepto",
+      "domain": "zeptonow.com",
+      "website": "https://www.zeptonow.com",
+      "sector": "Consumer",
+      "subSector": "Quick commerce",
+      "stage": "Growth",
+      "city": "Mumbai / Bengaluru",
+      "foundedYear": 2021,
+      "description": "10-minute grocery and essentials delivery; filed for an IPO.",
+      "tags": ["consumer", "quick commerce", "logistics", "mobile", "ecommerce"],
+      "techStack": [],
+      "sourceUrls": ["https://inc42.com/buzz/zepto-drhp-a-look-at-shareholding-pattern-key-executives/", "https://en.wikipedia.org/wiki/Zepto_(company)"],
+      "people": [
+        {
+          "name": "Aadit Palicha",
+          "role": "Co-founder, MD & CEO",
+          "bio": "Co-founded Zepto in 2021; as MD & CEO leads strategy, vision and operations.",
+          "sourceUrls": ["https://inc42.com/buzz/zepto-drhp-a-look-at-shareholding-pattern-key-executives/", "https://www.isb.edu/en/shadow-a-ceo/cxo-profiles/AaditPalicha.html"]
+        },
+        {
+          "name": "Kaivalya Vohra",
+          "role": "Co-founder",
+          "bio": "Co-founded Zepto and sits on its board; earlier served as CTO, with tech and product leaders reporting to him.",
+          "sourceUrls": ["https://business-standard.com/companies/start-ups/quick-commerce-app-zepto-elevates-nikhil-mittal-to-chief-technology-officer-124012400842_1.html", "https://www.entrepreneur.com/en-in/starting-a-business/the-delivery-wonderboys/447692"]
+        }
+      ]
+    },
+    {
+      "name": "Ather Energy",
+      "domain": "atherenergy.com",
+      "website": "https://www.atherenergy.com",
+      "sector": "Climate/EV",
+      "subSector": "Electric two-wheelers",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2013,
+      "description": "Designs and builds electric scooters, plus the Ather Grid fast-charging network; listed on NSE.",
+      "tags": ["ev", "climate", "hardware", "iot", "mobility", "embedded"],
+      "techStack": [],
+      "sourceUrls": ["https://stockanalysis.com/quote/nse/ATHERENERG/company/", "https://www.businesstoday.in/magazine/deep-dive/story/ola-versus-ather-how-2-iitian-founders-chose-different-paths-to-build-their-ev-startups-510873-2026-01-14"],
+      "people": [
+        {
+          "name": "Tarun Mehta",
+          "role": "Co-founder & CEO",
+          "bio": "Started Ather in 2013 and leads it as CEO and executive director.",
+          "sourceUrls": ["https://stockanalysis.com/quote/nse/ATHERENERG/company/", "https://press.atherenergy.com/wp-content/uploads/2023/04/Taruns_BIO-1.pdf"]
+        },
+        {
+          "name": "Swapnil Jain",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Ather in 2013 and leads technology as CTO and executive director.",
+          "sourceUrls": ["https://stockanalysis.com/quote/nse/ATHERENERG/company/"]
+        }
+      ]
+    },
+    {
+      "name": "Ultrahuman",
+      "domain": "ultrahuman.com",
+      "website": "https://www.ultrahuman.com",
+      "sector": "Consumer",
+      "subSector": "Health wearables",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2019,
+      "description": "Smart ring and metabolic-health platform; raised $70M in September 2026.",
+      "tags": ["consumer", "hardware", "health", "wearables", "iot", "data"],
+      "techStack": [],
+      "sourceUrls": ["https://hlth.com/insights/news/ultrahuman-raises-70m-to-expand-multimodal-health-intelligence-platform", "https://techcrunch.com/2026/02/27/ultrahuman-unveils-new-smart-ring-as-it-awaits-u-s-clearance-after-oura-dispute"],
+      "people": [
+        {
+          "name": "Mohit Kumar",
+          "role": "Founder & CEO",
+          "bio": "Co-founded Ultrahuman in Bengaluru in 2019; leads hardware and health-intelligence strategy.",
+          "sourceUrls": ["https://hlth.com/insights/news/ultrahuman-raises-70m-to-expand-multimodal-health-intelligence-platform", "https://www.wareable.com/wearable-tech/ultrahuman-ring-pro-approved-for-us-customs-mohit-kumar-exclusive"]
+        },
+        {
+          "name": "Vatsal Singhal",
+          "role": "Co-founder",
+          "bio": "Co-founded Ultrahuman with Mohit Kumar in 2019.",
+          "sourceUrls": ["https://inc42.com/company/ultrahuman/people/"]
+        }
+      ]
+    },
+    {
+      "name": "Exponent Energy",
+      "domain": "exponent.energy",
+      "website": "https://www.exponent.energy",
+      "sector": "Climate/EV",
+      "subSector": "EV batteries & rapid charging",
+      "stage": "Series B",
+      "city": "Bengaluru",
+      "foundedYear": 2020,
+      "description": "Battery packs and a rapid-charging network that charges commercial EVs in about 15 minutes.",
+      "tags": ["ev", "climate", "batteries", "hardware", "charging", "embedded"],
+      "techStack": [],
+      "sourceUrls": ["https://india.entrepreneur.com/news-and-trends/the-transformer-arun-vinayak-co-founder-and-ceo-exponent/469706", "https://inc42.com/buzz/exponent-energy-cofounder-sanjay-jagannath-steps-down/"],
+      "people": [
+        {
+          "name": "Arun Vinayak",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Exponent in 2020 and leads it as CEO through its shift to new verticals like Exponent ONE.",
+          "sourceUrls": ["https://india.entrepreneur.com/news-and-trends/the-transformer-arun-vinayak-co-founder-and-ceo-exponent/469706"]
+        }
+      ]
+    },
+    {
+      "name": "Meesho",
+      "domain": "meesho.com",
+      "website": "https://www.meesho.com",
+      "sector": "Consumer",
+      "subSector": "E-commerce marketplace",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2015,
+      "description": "Low-cost e-commerce marketplace for Bharat with zero-commission selling; listed in India.",
+      "tags": ["consumer", "ecommerce", "marketplace", "mobile", "machine learning"],
+      "techStack": [],
+      "sourceUrls": ["https://simplywall.st/stocks/in/retail/nse-meesho/meesho-shares/management", "https://meesho.io/life"],
+      "people": [
+        {
+          "name": "Vidit Aatrey",
+          "role": "Co-founder, Chairman, MD & CEO",
+          "bio": "Leads Meesho as chairman, managing director and CEO; took it to cash-flow positivity.",
+          "sourceUrls": ["https://simplywall.st/stocks/in/retail/nse-meesho/meesho-shares/management", "https://www.outlookbusiness.com/start-up/taking-bharats-business-to-india-6594"]
+        },
+        {
+          "name": "Sanjeev Barnwal",
+          "role": "Co-founder & CTO",
+          "bio": "Defines Meesho's technology roadmap as CTO and whole-time director.",
+          "sourceUrls": ["https://simplywall.st/stocks/in/retail/nse-meesho/meesho-shares/management"]
+        }
+      ]
+    },
+    {
+      "name": "Darwinbox",
+      "domain": "darwinbox.com",
+      "website": "https://darwinbox.com",
+      "sector": "SaaS",
+      "subSector": "HR tech",
+      "stage": "Growth",
+      "city": "Hyderabad",
+      "foundedYear": 2015,
+      "description": "Enterprise HR platform competing globally with Workday, Deel and Rippling.",
+      "tags": ["saas", "hr tech", "b2b", "enterprise", "ai"],
+      "techStack": [],
+      "sourceUrls": ["https://www.peoplematters.in/news/leadership/darwinbox-adopts-co-ceo-model-appoints-chaitanya-peddi-and-jayant-paleti-50948", "https://techcrunch.com/2025/03/05/darwinbox-the-hr-upstart-from-india-raises-140m-to-take-on-deel-and-rippling"],
+      "people": [
+        {
+          "name": "Jayant Paleti",
+          "role": "Co-founder & Co-CEO",
+          "bio": "IIT Madras alumnus; co-founded Darwinbox in 2015 and became co-CEO in July 2026.",
+          "sourceUrls": ["https://www.peoplematters.in/news/leadership/darwinbox-adopts-co-ceo-model-appoints-chaitanya-peddi-and-jayant-paleti-50948", "https://darwinbox.com/author/jayant-paleti"]
+        },
+        {
+          "name": "Chaitanya Peddi",
+          "role": "Co-founder & Co-CEO",
+          "bio": "Co-founded Darwinbox; appointed co-CEO alongside Jayant Paleti in July 2026.",
+          "sourceUrls": ["https://www.peoplematters.in/news/leadership/darwinbox-adopts-co-ceo-model-appoints-chaitanya-peddi-and-jayant-paleti-50948"]
+        }
+      ]
+    },
+    {
+      "name": "Whatfix",
+      "domain": "whatfix.com",
+      "website": "https://whatfix.com",
+      "sector": "SaaS",
+      "subSector": "Digital adoption",
+      "stage": "Growth",
+      "city": "Bengaluru / San Jose",
+      "foundedYear": 2014,
+      "description": "Digital adoption platform that guides users through enterprise software with in-app walkthroughs and analytics.",
+      "tags": ["saas", "b2b", "enterprise", "analytics", "ai"],
+      "techStack": [],
+      "sourceUrls": ["https://whatfix.com/newsroom/press-releases/whatfix-names-co-founder-vara-kumar-as-chief-executive-officer/", "https://inc42.com/buzz/whatfix-cofounder-vara-kumar-namburu-takes-over-as-ceo/"],
+      "people": [
+        {
+          "name": "Vara Kumar Namburu",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Whatfix in 2014 and led R&D; named CEO in September 2026 after co-founder Khadim Batti's passing.",
+          "sourceUrls": ["https://whatfix.com/newsroom/press-releases/whatfix-names-co-founder-vara-kumar-as-chief-executive-officer/", "https://inc42.com/buzz/whatfix-cofounder-vara-kumar-namburu-takes-over-as-ceo/"]
+        }
+      ]
+    },
+    {
+      "name": "CRED",
+      "domain": "cred.club",
+      "website": "https://cred.club",
+      "sector": "Fintech",
+      "subSector": "Consumer credit & payments",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2018,
+      "description": "Members-only app for credit-card payments, rewards and credit products; Meta took a ~20% stake in 2026.",
+      "tags": ["fintech", "consumer", "payments", "design", "mobile", "credit"],
+      "techStack": [],
+      "sourceUrls": ["https://www.businesstoday.in/technology/story/whatsapp-gets-a-new-boss-kunal-shah-to-lead-platform-as-meta-bets-900-million-on-cred-538544-2026-06-22", "https://inc42.com/buzz/kunal-shah-leaves-cred-for-top-role-at-whatsapp/"],
+      "people": [
+        {
+          "name": "Miten Sampat",
+          "role": "Interim CEO",
+          "bio": "Ran strategy and finance at CRED from 2020; became interim CEO in June 2026 when founder Kunal Shah left to lead WhatsApp.",
+          "sourceUrls": ["https://www.outlookbusiness.com/corporate/cred-gets-900-mn-and-loses-its-founder-what-comes-next-for-the-fintech-startup", "https://inc42.com/buzz/kunal-shah-leaves-cred-for-top-role-at-whatsapp/"]
+        }
+      ]
+    },
+    {
+      "name": "smallcase",
+      "domain": "smallcase.com",
+      "website": "https://www.smallcase.com",
+      "sector": "Fintech",
+      "subSector": "Investing infrastructure",
+      "stage": "Series D",
+      "city": "Bengaluru",
+      "foundedYear": 2015,
+      "description": "Platform for thematic stock portfolios, plus APIs and gateway infrastructure used by brokers and fintechs.",
+      "tags": ["fintech", "investing", "api", "b2b", "consumer"],
+      "techStack": [],
+      "sourceUrls": ["https://entrepreneur.com/en-in/technology/how-smallcase-is-making-equity-investments-simpler/344293", "https://indianstartupnews.com/funding/smallcase-raises-50-million-in-a-series-d-round-aims-to-expand-investment-offerings-8899657"],
+      "people": [
+        {
+          "name": "Vasanth Kamath",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Kharagpur economics postgraduate; founded smallcase in 2015 with two IIT Kharagpur co-founders.",
+          "sourceUrls": ["https://entrepreneur.com/en-in/technology/how-smallcase-is-making-equity-investments-simpler/344293", "https://entrepreneurindia.com/35under35/2020/vasanth.php"]
+        },
+        {
+          "name": "Anugrah Shrivastava",
+          "role": "Co-founder",
+          "bio": "IIT Kharagpur graduate; co-founded smallcase.",
+          "sourceUrls": ["https://entrepreneur.com/en-in/technology/how-smallcase-is-making-equity-investments-simpler/344293"]
+        },
+        {
+          "name": "Rohan Gupta",
+          "role": "Co-founder",
+          "bio": "IIT Kharagpur graduate; co-founded smallcase.",
+          "sourceUrls": ["https://entrepreneur.com/en-in/technology/how-smallcase-is-making-equity-investments-simpler/344293"]
+        }
+      ]
+    },
+    {
+      "name": "Zoho",
+      "domain": "zoho.com",
+      "website": "https://www.zoho.com",
+      "sector": "SaaS",
+      "subSector": "Business software suite",
+      "stage": "Bootstrapped",
+      "city": "Chennai",
+      "foundedYear": 1996,
+      "description": "Bootstrapped, profitable suite of 50+ business apps built largely on its own stack, with rural development centres.",
+      "tags": ["saas", "b2b", "bootstrapped", "productivity", "crm", "enterprise"],
+      "techStack": [],
+      "sourceUrls": ["https://india.entrepreneur.com/news-and-trends/sridhar-vembu-steps-down-as-ceo-of-zoho-corp-takes-up/486146", "https://yourstory.com/2025/01/zoho-corp-ceo-sridhar-vembu-steps-down-as-ceo"],
+      "people": [
+        {
+          "name": "Shailesh Kumar Davey",
+          "role": "Co-founder & Group CEO",
+          "bio": "Zoho co-founder; became Group CEO in January 2025.",
+          "sourceUrls": ["https://india.entrepreneur.com/news-and-trends/sridhar-vembu-steps-down-as-ceo-of-zoho-corp-takes-up/486146", "https://www.cxtoday.com/crm/sridhar-vembu-steps-down-as-zoho-ceo-shailesh-kumar-davey-takes-his-place/"]
+        },
+        {
+          "name": "Sridhar Vembu",
+          "role": "Co-founder & Chief Scientist",
+          "bio": "Founded Zoho and led it as CEO until January 2025; now Chief Scientist focused on deep R&D.",
+          "sourceUrls": ["https://yourstory.com/2025/01/zoho-corp-ceo-sridhar-vembu-steps-down-as-ceo", "https://www.outlookbusiness.com/start-up/zoho-ceo-sridhar-vembu-steps-down-takes-role-as-chief-scientist"]
+        }
+      ]
+    },
+    {
+      "name": "ToolJet",
+      "domain": "tooljet.com",
+      "website": "https://www.tooljet.com",
+      "sector": "Dev tools",
+      "subSector": "Low-code internal tools",
+      "stage": "Seed",
+      "city": "San Francisco / India",
+      "foundedYear": 2021,
+      "description": "Open-source low-code platform for internal tools; backed by Nexus, Microsoft's M12 and GitHub Fund.",
+      "tags": ["low-code", "open source", "internal tools", "developer tools", "ai"],
+      "techStack": ["TypeScript", "React", "NestJS", "PostgreSQL"],
+      "sourceUrls": ["https://india.entrepreneur.com/finance/tooljet-raises-15-million-in-seed-funding/412719", "https://opensource.com/article/22/10/tooljet-open-source-journey"],
+      "people": [
+        {
+          "name": "Navaneeth Padanna Kalathil",
+          "role": "Founder & CEO",
+          "bio": "Founded ToolJet in April 2021 as an open-source project and leads it as CEO.",
+          "sourceUrls": ["https://opensource.com/article/22/10/tooljet-open-source-journey", "https://inc42.com/buzz/open-source-low-code-platform-tooljet-secures-funding-from-microsofts-m12-fund-github-invest"]
+        }
+      ]
+    },
+    {
+      "name": "TestMu AI (formerly LambdaTest)",
+      "domain": "testmuai.com",
+      "website": "https://www.testmuai.com",
+      "sector": "Dev tools",
+      "subSector": "AI-native testing",
+      "stage": "Growth",
+      "city": "Noida / San Francisco",
+      "foundedYear": 2017,
+      "description": "Cross-browser and agentic quality-engineering platform; rebranded from LambdaTest in January 2026.",
+      "tags": ["testing", "ai", "developer tools", "cloud", "agents", "b2b"],
+      "techStack": [],
+      "sourceUrls": ["https://siliconangle.com/2026/01/12/lambdatest-rebrands-testmu-ai-become-agentic-quality-platform/", "https://inc42.com/startups/how-testmu-is-fixing-software-testing-bottlenecks-in-the-ai-coding-boom/"],
+      "people": [
+        {
+          "name": "Asad Khan",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded LambdaTest in 2017 (now TestMu AI); earlier co-founded 360logica Software Testing Services.",
+          "sourceUrls": ["https://siliconangle.com/2026/01/12/lambdatest-rebrands-testmu-ai-become-agentic-quality-platform/", "https://crunchbase.com/person/asad-khan-5"]
+        },
+        {
+          "name": "Jay Singh",
+          "role": "Co-founder & Chief Customer Officer",
+          "bio": "Co-founded LambdaTest; leads sales, customer success and growth. Earlier founded BusinessMojos.",
+          "sourceUrls": ["https://inc42.com/startups/how-testmu-is-fixing-software-testing-bottlenecks-in-the-ai-coding-boom/"]
+        }
+      ]
+    },
+    {
+      "name": "Scaler",
+      "domain": "scaler.com",
+      "website": "https://www.scaler.com",
+      "sector": "Consumer",
+      "subSector": "Tech upskilling (edtech)",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2019,
+      "description": "Upskilling programs for software engineers, evolved from InterviewBit; also runs Scaler School of Technology.",
+      "tags": ["edtech", "consumer", "developer education", "hiring"],
+      "techStack": [],
+      "sourceUrls": ["https://www.iiit.ac.in/?p=13133", "https://india.entrepreneur.com/en-in/entrepreneurs/bridging-the-skilling-gap/468550"],
+      "people": [
+        {
+          "name": "Abhimanyu Saxena",
+          "role": "Co-founder",
+          "bio": "IIIT Hyderabad alumnus; co-founded InterviewBit and then Scaler.",
+          "sourceUrls": ["https://www.iiit.ac.in/?p=13133", "https://peerlist.io/company/scaler/people"]
+        },
+        {
+          "name": "Anshuman Singh",
+          "role": "Co-founder",
+          "bio": "IIIT Hyderabad alumnus; co-founded InterviewBit and Scaler.",
+          "sourceUrls": ["https://www.iiit.ac.in/?p=13133", "https://www.crunchbase.com/person/anshuman-singh-3"]
+        }
+      ]
+    },
+    {
+      "name": "Shiprocket",
+      "domain": "shiprocket.in",
+      "website": "https://www.shiprocket.in",
+      "sector": "SaaS",
+      "subSector": "E-commerce enablement / logistics",
+      "stage": "Growth",
+      "city": "New Delhi",
+      "foundedYear": null,
+      "description": "Shipping, fulfilment and commerce-enablement platform for Indian D2C brands and SMBs; preparing an IPO.",
+      "tags": ["logistics", "ecommerce", "saas", "b2b", "ai", "d2c"],
+      "techStack": [],
+      "sourceUrls": ["https://www.business-standard.com/markets/ipo/upcoming-ipo-a-key-milestone-says-shiprocket-ceo-amid-online-qcom-boom-125112300369_1.html", "https://yourstory.com/2026/04/building-bharats-commerce-backbone-leadership-team-shiprocket"],
+      "people": [
+        {
+          "name": "Saahil Goel",
+          "role": "Co-founder, MD & CEO",
+          "bio": "Leads Shiprocket through its IPO; in 2026 has pushed conversational, AI-run merchant tools.",
+          "sourceUrls": ["https://www.business-standard.com/markets/ipo/upcoming-ipo-a-key-milestone-says-shiprocket-ceo-amid-online-qcom-boom-125112300369_1.html", "https://www.ashoka.edu.in/profile/saahil-goel/"]
+        }
+      ]
+    },
+    {
+      "name": "Khatabook",
+      "domain": "khatabook.com",
+      "website": "https://khatabook.com",
+      "sector": "Fintech",
+      "subSector": "SMB bookkeeping",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2018,
+      "description": "Digital ledger and business tools for millions of Indian small merchants. YC S18.",
+      "tags": ["fintech", "smb", "mobile", "consumer", "bharat"],
+      "techStack": [],
+      "sourceUrls": ["https://www.ycombinator.com/companies/khatabook", "https://inc42.com/company/khatabook/people/"],
+      "people": [
+        {
+          "name": "Ravish Naresh",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Bombay alumnus; previously co-founder and COO of Housing.com.",
+          "sourceUrls": ["https://www.ycombinator.com/companies/khatabook", "https://india.entrepreneur.com/en-in/entrepreneurs/msme-empowerer/449646"]
+        }
+      ]
+    },
+    {
+      "name": "Jar",
+      "domain": "myjar.app",
+      "website": "https://www.myjar.app",
+      "sector": "Fintech",
+      "subSector": "Micro-savings",
+      "stage": "Series B",
+      "city": "Bengaluru",
+      "foundedYear": 2021,
+      "description": "Daily micro-savings app that helps millions of Indians save in digital gold; turned profitable in 2025.",
+      "tags": ["fintech", "consumer", "savings", "mobile", "bharat"],
+      "techStack": [],
+      "sourceUrls": ["https://techcrunch.com/2025/09/18/indian-fintech-jar-turns-profitable-by-helping-millions-save-in-gold/", "https://india.entrepreneur.com/entrepreneurs/from-survival-to-simplifying-savings"],
+      "people": [
+        {
+          "name": "Nishchay AG",
+          "role": "Co-founder & CEO",
+          "bio": "Previously Director and Head of Technology at Bounce; co-founded Jar in 2021.",
+          "sourceUrls": ["https://india.entrepreneur.com/entrepreneurs/from-survival-to-simplifying-savings", "https://www.antler.co/users/nishchay-ag"]
+        },
+        {
+          "name": "Misbah Ashraf",
+          "role": "Co-founder & CPO",
+          "bio": "Earlier co-founded Marsplay (social commerce); leads product at Jar.",
+          "sourceUrls": ["https://india.entrepreneur.com/entrepreneurs/from-survival-to-simplifying-savings", "https://yourstory.com/2023/01/turning-point-digital-gold-savings-app-jar"]
+        }
+      ]
+    },
+    {
+      "name": "Atomicwork",
+      "domain": "atomicwork.com",
+      "website": "https://www.atomicwork.com",
+      "sector": "AI",
+      "subSector": "AI service management",
+      "stage": "Series A",
+      "city": "Bengaluru",
+      "foundedYear": 2022,
+      "description": "AI-native IT and employee service management — a modern alternative to ServiceNow.",
+      "tags": ["ai", "saas", "b2b", "enterprise", "agents", "itsm"],
+      "techStack": [],
+      "sourceUrls": ["https://techcrunch.com/2025/01/28/atomicwork-gets-backing-from-khosla-for-its-ai-alternative-to-old-school-it-software-like-servicenow", "https://atomicwork.com/company/about"],
+      "people": [
+        {
+          "name": "Vijay Rayapati",
+          "role": "Co-founder & CEO",
+          "bio": "Founded Minjar (acquired by Nutanix in 2018) and was a GM at Nutanix before Atomicwork.",
+          "sourceUrls": ["https://techcrunch.com/2025/01/28/atomicwork-gets-backing-from-khosla-for-its-ai-alternative-to-old-school-it-software-like-servicenow", "https://inc42.com/buzz/minjar-founders-new-ai-startup-bags-11-mn-to-help-enterprises-automate-workflows/"]
+        },
+        {
+          "name": "Kiran Darisi",
+          "role": "Co-founder & CTO",
+          "bio": "Part of Freshworks' founding team before co-founding Atomicwork.",
+          "sourceUrls": ["https://techcrunch.com/2025/01/28/atomicwork-gets-backing-from-khosla-for-its-ai-alternative-to-old-school-it-software-like-servicenow", "https://atomicwork.com/company/about"]
+        },
+        {
+          "name": "Parsuram Vijayasankar",
+          "role": "Co-founder (Product & Design)",
+          "bio": "Part of Freshworks' founding team; leads product design at Atomicwork.",
+          "sourceUrls": ["https://techcrunch.com/2025/01/28/atomicwork-gets-backing-from-khosla-for-its-ai-alternative-to-old-school-it-software-like-servicenow"]
+        }
+      ]
+    },
+    {
+      "name": "E2E Networks",
+      "domain": "e2enetworks.com",
+      "website": "https://www.e2enetworks.com",
+      "sector": "AI",
+      "subSector": "GPU cloud",
+      "stage": "Public",
+      "city": "Delhi NCR",
+      "foundedYear": 2009,
+      "description": "Indian GPU cloud provider for AI training and inference; listed on NSE.",
+      "tags": ["cloud", "infrastructure", "gpu", "ai", "kubernetes", "b2b"],
+      "techStack": [],
+      "sourceUrls": ["https://www.e2enetworks.com/investors/board-of-directors", "https://e2enetworks.com/team/tarun-dua"],
+      "people": [
+        {
+          "name": "Tarun Dua",
+          "role": "Founder & Managing Director",
+          "bio": "Founded E2E Networks and runs it as MD; largest shareholder; named in AIM 100 most influential people in Indian AI (2026).",
+          "sourceUrls": ["https://www.e2enetworks.com/investors/board-of-directors", "https://e2enetworks.com/team/tarun-dua"]
+        }
+      ]
+    },
+    {
+      "name": "HyperVerge",
+      "domain": "hyperverge.co",
+      "website": "https://hyperverge.co",
+      "sector": "AI",
+      "subSector": "Identity verification",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": null,
+      "description": "AI for identity verification and KYC onboarding, used by banks and fintechs; started at IIT Madras.",
+      "tags": ["ai", "computer vision", "fintech", "kyc", "b2b", "api"],
+      "techStack": [],
+      "sourceUrls": ["https://hyperverge.co/in/about-us", "https://www.sify.com/ai-analytics/hyperverge-how-an-iit-madras-start-up-built-worlds-leading-image-ai-tech/"],
+      "people": [
+        {
+          "name": "Kedar Kulkarni",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Madras alumnus; leads HyperVerge as CEO.",
+          "sourceUrls": ["https://hyperverge.co/in/about-us", "https://yourstory.com/2025/09/kedar-kulkarnis-journey-campus-conscious-ai"]
+        },
+        {
+          "name": "Kishore Natarajan",
+          "role": "Co-founder & Chief Generalist",
+          "bio": "Covers product, people & culture, business development and legal at HyperVerge.",
+          "sourceUrls": ["https://hyperverge.co/in/about-us"]
+        }
+      ]
+    },
+    {
+      "name": "Euler Motors",
+      "domain": "eulermotors.com",
+      "website": "https://www.eulermotors.com",
+      "sector": "Climate/EV",
+      "subSector": "Electric commercial vehicles",
+      "stage": "Series E",
+      "city": "Delhi NCR",
+      "foundedYear": 2018,
+      "description": "Electric three-wheeler and light commercial cargo vehicles for logistics.",
+      "tags": ["ev", "climate", "logistics", "hardware", "mobility"],
+      "techStack": [],
+      "sourceUrls": ["https://india.entrepreneur.com/news-and-trends/euler-motors-raises-usd-47-mn-in-series-e-round/503637", "https://www.business-standard.com/companies/news/euler-motors-targets-rs400cr-revenue-fy26-electric-cv-launches-125092200477_1.html"],
+      "people": [
+        {
+          "name": "Saurav Kumar",
+          "role": "Founder & CEO",
+          "bio": "Founded Euler in 2018; earlier co-founded Cube26, acquired by Paytm.",
+          "sourceUrls": ["https://india.entrepreneur.com/news-and-trends/euler-motors-raises-usd-47-mn-in-series-e-round/503637", "https://india.entrepreneur.com/entrepreneurs/the-tesla-of-commercial-vehicles-in-india/420315"]
+        }
+      ]
+    },
+    {
+      "name": "River",
+      "domain": "rideriver.com",
+      "website": "https://rideriver.com",
+      "sector": "Climate/EV",
+      "subSector": "Electric two-wheelers",
+      "stage": "Series C",
+      "city": "Bengaluru",
+      "foundedYear": 2021,
+      "description": "Utility-focused electric scooter maker (River Indie); raised $120M in August 2026 after FY26 revenue grew ~4x.",
+      "tags": ["ev", "climate", "hardware", "mobility", "design"],
+      "techStack": [],
+      "sourceUrls": ["https://techcrunch.com/2026/08/05/indian-ev-two-wheeler-startup-river-raises-120m-after-scaling-with-one-model/", "https://www.business-standard.com/companies/news/river-mobility-raises-120-million-in-series-c-led-by-elev8-claypond-126080501366_1.html"],
+      "people": [
+        {
+          "name": "Aravind Mani",
+          "role": "Co-founder & CEO",
+          "bio": "Previously VP of Business Operations at Ultraviolette Automotive.",
+          "sourceUrls": ["https://techcrunch.com/2026/08/05/indian-ev-two-wheeler-startup-river-raises-120m-after-scaling-with-one-model/"]
+        },
+        {
+          "name": "Vipin George",
+          "role": "Co-founder & CPO",
+          "bio": "Spent a decade at Honda Two-Wheelers in Japan (incl. Activa 3G) and was a design lead at Ultraviolette.",
+          "sourceUrls": ["https://techcrunch.com/2026/08/05/indian-ev-two-wheeler-startup-river-raises-120m-after-scaling-with-one-model/", "https://www.onmanorama.com/news/business/2026/10/29/how-river-mobility-built-450-cr-ev-business-by-betting-on-india-blue-collar-entrepreneurs.html"]
+        }
+      ]
+    },
+    {
+      "name": "Plum",
+      "domain": "plumhq.com",
+      "website": "https://www.plumhq.com",
+      "sector": "Fintech",
+      "subSector": "Employee health insurance",
+      "stage": "Series B",
+      "city": "Bengaluru",
+      "foundedYear": 2019,
+      "description": "Employee health insurance and benefits platform for startups and SMEs.",
+      "tags": ["insurtech", "fintech", "saas", "b2b", "health"],
+      "techStack": [],
+      "sourceUrls": ["https://www.plumhq.com/about", "https://india.entrepreneur.com/news-and-trends/plum-insurance-raises-inr-193-cr-in-series-b-led-by-peak-xv/503678"],
+      "people": [
+        {
+          "name": "Abhishek Poddar",
+          "role": "Co-founder & CEO",
+          "bio": "Ex-Google; co-founded HyperTrack before Plum.",
+          "sourceUrls": ["https://www.plumhq.com/about", "https://yourstory.com/2021/05/google-freshworks-execs-startup-plum-insurance-health-insurance"]
+        },
+        {
+          "name": "Saurabh Arora",
+          "role": "Co-founder & CTO",
+          "bio": "Founded Airwoot (acquired by Freshworks) before co-founding Plum.",
+          "sourceUrls": ["https://www.plumhq.com/about", "https://yourstory.com/2021/05/google-freshworks-execs-startup-plum-insurance-health-insurance"]
+        }
+      ]
+    },
+    {
+      "name": "Swiggy",
+      "domain": "swiggy.in",
+      "website": "https://www.swiggy.com",
+      "sector": "Consumer",
+      "subSector": "Food & quick commerce",
+      "stage": "Public",
+      "city": "Bengaluru",
+      "foundedYear": 2014,
+      "description": "Food delivery and Instamart quick commerce; listed in India.",
+      "tags": ["consumer", "food delivery", "quick commerce", "logistics", "mobile", "machine learning"],
+      "techStack": [],
+      "sourceUrls": ["https://www.swiggy.com/corporate/press-release/swiggy-enhances-board-leadership/", "https://www.peoplematters.in/news/leadership/leadership-shift-at-swiggy-co-founder-resigns-top-executives-step-into-board-roles-49201"],
+      "people": [
+        {
+          "name": "Sriharsha Majety",
+          "role": "Co-founder & Group CEO",
+          "bio": "Co-founded Swiggy in 2014 and has led it since.",
+          "sourceUrls": ["https://www.swiggy.com/corporate/press-release/swiggy-enhances-board-leadership/"]
+        },
+        {
+          "name": "Phani Kishan",
+          "role": "Co-founder & Executive Director",
+          "bio": "Swiggy co-founder; appointed executive director from June 2026.",
+          "sourceUrls": ["https://www.swiggy.com/corporate/press-release/swiggy-enhances-board-leadership/", "https://india.entrepreneur.com/business-news/swiggy-names-new-executive-directors-co-founder-reddy-steps-down"]
+        }
+      ]
+    },
+    {
+      "name": "Kissflow",
+      "domain": "kissflow.com",
+      "website": "https://kissflow.com",
+      "sector": "SaaS",
+      "subSector": "Low-code workflow",
+      "stage": "Bootstrapped",
+      "city": "Chennai",
+      "foundedYear": null,
+      "description": "Low-code work-management and workflow platform used by 15,000+ customers in 160 countries.",
+      "tags": ["low-code", "saas", "workflow", "b2b", "enterprise"],
+      "techStack": [],
+      "sourceUrls": ["https://kissflow.com/about-us/", "https://kissflow.com/news-and-media/get-to-know-suresh-sambandam"],
+      "people": [
+        {
+          "name": "Suresh Sambandam",
+          "role": "Founder & CEO",
+          "bio": "Founded Kissflow and leads it as CEO; writes publicly about AI-assisted coding and the future of SaaS.",
+          "sourceUrls": ["https://kissflow.com/about-us/", "https://kissflow.com/news-and-media/tech-leaders-embrace-coding-to-level-up-with-ai"]
+        }
+      ]
+    },
+    {
+      "name": "Middleware",
+      "domain": "middleware.io",
+      "website": "https://middleware.io",
+      "sector": "Dev tools",
+      "subSector": "Observability",
+      "stage": "Seed",
+      "city": "Ahmedabad / San Francisco",
+      "foundedYear": null,
+      "description": "AI-powered cloud observability platform with an 'Ops AI' co-pilot that fixes production issues. YC W23.",
+      "tags": ["observability", "ai", "devops", "infrastructure", "monitoring", "cloud"],
+      "techStack": ["Go", "OpenTelemetry"],
+      "sourceUrls": ["https://www.ycombinator.com/companies/middleware", "https://yourstory.com/2023/10/ai-startup-cloud-observability-middleware-developers-code-debugging"],
+      "people": [
+        {
+          "name": "Laduram Vishnoi",
+          "role": "Founder & CEO",
+          "bio": "Previously founded Acquire.io; bootstrapped Middleware with an India-based engineering team before YC W23.",
+          "sourceUrls": ["https://www.ycombinator.com/companies/middleware", "https://pulse2.com/middleware-laduram-vishnoi-profile"]
+        }
+      ]
+    },
+    {
+      "name": "Leena AI",
+      "domain": "leena.ai",
+      "website": "https://leena.ai",
+      "sector": "AI",
+      "subSector": "Agentic enterprise AI",
+      "stage": "Series B",
+      "city": "Gurugram / New York",
+      "foundedYear": 2018,
+      "description": "AI colleagues for enterprise employee service across HR, IT and finance. YC-backed.",
+      "tags": ["ai", "agents", "saas", "b2b", "enterprise", "hr tech"],
+      "techStack": [],
+      "sourceUrls": ["https://leena.ai/about-us", "https://www.bvp.com/atlas/leena-ai-from-hr-chatbot-to-the-agentic-enterprise"],
+      "people": [
+        {
+          "name": "Adit Jain",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Delhi 2015; pivoted Chatteron into Leena AI in 2017 and has been CEO since.",
+          "sourceUrls": ["https://leena.ai/about-us", "https://www.bvp.com/atlas/leena-ai-from-hr-chatbot-to-the-agentic-enterprise"]
+        },
+        {
+          "name": "Anand Prajapati",
+          "role": "Co-founder & CTO",
+          "bio": "IIT Delhi 2015; leads technology at Leena AI.",
+          "sourceUrls": ["https://leena.ai/about-us"]
+        },
+        {
+          "name": "Mayank Goyal",
+          "role": "Co-founder & Chief Scientist",
+          "bio": "IIT Delhi 2015; leads AI research at Leena AI.",
+          "sourceUrls": ["https://leena.ai/about-us"]
+        }
+      ]
+    },
+    {
+      "name": "Rapido",
+      "domain": "rapido.bike",
+      "website": "https://www.rapido.bike",
+      "sector": "Consumer",
+      "subSector": "Ride-hailing",
+      "stage": "Growth",
+      "city": "Bengaluru",
+      "foundedYear": 2015,
+      "description": "Bike-taxi, auto and cab ride-hailing with a driver-subscription model; raised a Series F in 2026.",
+      "tags": ["consumer", "mobility", "marketplace", "mobile", "logistics"],
+      "techStack": [],
+      "sourceUrls": ["https://www.outlookbusiness.com/magazine/rapido-flips-the-formula-of-indias-consumer-tech-unicorns-to-disrupt-the-uber-ola-duopoly", "https://inc42.com/startups/rapido-10-years-decade-1000-cr-revenue-club/"],
+      "people": [
+        {
+          "name": "Aravind Sanka",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Rapido after the trio's earlier logistics startup, Karrier, shut down.",
+          "sourceUrls": ["https://www.outlookbusiness.com/magazine/we-think-about-the-rider-more-than-any-other-company-rapido-co-founder-aravind-sanka", "https://yourstory.com/2025/11/rapido-next-leg-of-growth-beyond-metros-co-founder-aravind-sanka-techsparks"]
+        },
+        {
+          "name": "Pavan Guntupalli",
+          "role": "Co-founder",
+          "bio": "Rapido co-founder; reported to focus on technology and product.",
+          "sourceUrls": ["https://www.outlookbusiness.com/news/rapido-ipo-preparation-founders-shed-promoter-tags-for-leaner-public-compliance"]
+        }
+      ]
+    }
+  ]
+}
