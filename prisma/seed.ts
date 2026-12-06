@@ -86,8 +86,6 @@ async function main() {
   }
   if (evidence.length) console.log(`Applied ${evidence.length} public evidence record(s).`);
 
-  // Make sure the single profile row exists so pages can always read it.
-  await db.profile.upsert({ where: { id: 1 }, create: { id: 1 }, update: {} });
 }
 
 main()

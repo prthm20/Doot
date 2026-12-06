@@ -2,6 +2,7 @@ import { EmptyState } from "@/components/ui";
 import { db } from "@/lib/db";
 import { bestCandidate } from "@/lib/email-finder";
 import { getProfile } from "@/lib/profile";
+import { getSessionId } from "@/lib/session";
 import { MatchList, type MatchRow } from "./MatchList";
 import { RefreshButton } from "./RefreshButton";
 
@@ -11,9 +12,13 @@ export const dynamic = "force-dynamic";
 export default async function MatchesPage() {
   const profile = await getProfile();
   const peopleCount = await db.person.count();
+  const sessionId = await getSessionId();
   const matches = await db.match.findMany({
+    where: { sessionId },
     orderBy: { score: "desc" },
-    include: { person: { include: { startup: true, emails: true, outreach: { select: { status: true } } } } },
+    include: {
+      person: { include: { startup: true, emails: true, outreaches: { where: { sessionId }, select: { status: true } } } },
+    },
   });
 
   const rows: MatchRow[] = matches.map((m) => {
@@ -31,7 +36,7 @@ export default async function MatchesPage() {
       reason: m.reason,
       email: best?.email ?? null,
       confidence: best?.confidence ?? null,
-      status: m.person.outreach?.status ?? null,
+      status: m.person.outreaches[0]?.status ?? null,
     };
   });
 

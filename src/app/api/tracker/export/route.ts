@@ -1,6 +1,7 @@
-// GET /api/tracker/export — all outreach as CSV.
+// GET /api/tracker/export — this visitor's outreach as CSV.
 import { db } from "@/lib/db";
 import { bestCandidate } from "@/lib/email-finder";
+import { getSessionId } from "@/lib/session";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,6 +13,7 @@ const csvCell = (v: unknown) => {
 
 export async function GET() {
   const rows = await db.outreach.findMany({
+    where: { sessionId: await getSessionId() },
     orderBy: { updatedAt: "desc" },
     include: { person: { include: { startup: true, emails: true } } },
   });

@@ -2,6 +2,7 @@ import { EmptyState } from "@/components/ui";
 import { db } from "@/lib/db";
 import { bestCandidate } from "@/lib/email-finder";
 import type { HistoryEntry } from "@/lib/outreach";
+import { getSessionId } from "@/lib/session";
 import { TrackerTable, type TrackerRow } from "./TrackerTable";
 
 export const metadata = { title: "Tracker" };
@@ -9,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function TrackerPage() {
   const outreach = await db.outreach.findMany({
+    where: { sessionId: await getSessionId() },
     orderBy: { updatedAt: "desc" },
     include: { person: { include: { startup: true, emails: true } } },
   });

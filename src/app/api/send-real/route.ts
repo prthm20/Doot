@@ -14,6 +14,7 @@ import { db } from "@/lib/db";
 import { bestCandidate } from "@/lib/email-finder";
 import { dailySendCap, realSendEnabled, sendToFounder } from "@/lib/mailer";
 import { TONES } from "@/lib/schemas";
+import { getSessionId } from "@/lib/session";
 
 export const runtime = "nodejs";
 
@@ -35,15 +36,20 @@ export async function POST(req: Request) {
 
     if (!realSendEnabled()) return refuse("Real sending is off. Set ALLOW_REAL_SEND=true in .env and restart the server.", 403);
 
-    const person = await db.person.findUniqueOrThrow({ where: { id: personId }, include: { emails: true, outreach: true } });
+    const sessionId = await getSessionId();
+    const person = await db.person.findUniqueOrThrow({
+      where: { id: personId },
+      include: { emails: true, outreaches: { where: { sessionId } } },
+    });
     const best = bestCandidate(person.emails);
     if (!best) return refuse("No email address found for this founder.");
     if (best.confidence === "guess") return refuse(`${best.email} is only a guess, so Doot won't send to it. Verify it first.`);
     if (confirmTo !== best.email) return refuse("The address changed since you confirmed it. Reload the page and try again.", 409);
-    if (person.outreach?.sentAt) return refuse(`You already emailed ${person.name}. Doot won't send twice.`, 409);
+    if (person.outreaches[0]?.sentAt) return refuse(`You already emailed ${person.name}. Doot won't send twice.`, 409);
 
     const startOfDay = new Date();
     startOfDay.setHours(0, 0, 0, 0);
+    // The cap is shared across all visitors: it protects the one Gmail account that sends.
     const sentToday = await db.outreach.count({ where: { sentAt: { gte: startOfDay } } });
     const cap = dailySendCap();
     if (sentToday >= cap) return refuse(`Daily limit reached (${cap} emails). Try again tomorrow.`, 429);

@@ -1,7 +1,7 @@
 // POST /api/matches/refresh
 // 1. Score every founder locally (free).  2. Take the top 20.
 // 3. ONE fast-model call re-ranks them and writes a specific reason each.
-// 4. Replace the Match table. Final score = 70% AI + 30% local, so one odd AI
+// 4. Replace this visitor's matches. Final score = 70% AI + 30% local, so one odd AI
 //    judgement can't completely override the deterministic signal.
 import { NextResponse } from "next/server";
 import { MODELS, structured } from "@/lib/ai";
@@ -11,6 +11,7 @@ import { localScore } from "@/lib/matching";
 import { getProfile, profileBlock, toProfileData } from "@/lib/profile";
 import { RANK_MATCHES } from "@/lib/prompts";
 import { RankingSchema } from "@/lib/schemas";
+import { getSessionId } from "@/lib/session";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -20,6 +21,7 @@ const roleWeight = (role: string) => (/ceo|founder/i.test(role) ? 2 : /cto|techn
 
 export async function POST() {
   try {
+    const sessionId = await getSessionId();
     const row = await getProfile();
     if (!row) return NextResponse.json({ error: "Add your profile first." }, { status: 400 });
     const profile = toProfileData(row);
@@ -58,6 +60,7 @@ local overlap score: ${score} (matched: ${overlaps.join(", ") || "none"})`,
     const rows = scored.map(({ person, score }) => {
       const ai = aiById.get(person.id);
       return {
+        sessionId,
         personId: person.id,
         localScore: score,
         // If the model skipped someone, fall back to the local score and say so.
@@ -66,7 +69,7 @@ local overlap score: ${score} (matched: ${overlaps.join(", ") || "none"})`,
       };
     });
 
-    await db.$transaction([db.match.deleteMany(), db.match.createMany({ data: rows })]);
+    await db.$transaction([db.match.deleteMany({ where: { sessionId } }), db.match.createMany({ data: rows })]);
     return NextResponse.json({ count: rows.length });
   } catch (err) {
     return errorResponse(err);

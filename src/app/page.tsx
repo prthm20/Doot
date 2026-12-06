@@ -2,18 +2,20 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { realSendEnabled } from "@/lib/mailer";
 import { getProfile } from "@/lib/profile";
+import { getSessionId } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 // Onboarding stepper: the five steps of the brief, each ticked from real data.
 export default async function Home() {
+  const sessionId = await getSessionId();
   const [profile, matchCount, firstMatch, drafted, sent, outcomes, startupCount, peopleCount] = await Promise.all([
     getProfile(),
-    db.match.count(),
-    db.match.findFirst({ orderBy: { score: "desc" }, select: { personId: true } }),
-    db.outreach.count(),
-    db.outreach.count({ where: { sentAt: { not: null } } }),
-    db.outreach.count({ where: { status: { in: ["replied", "meeting", "rejected", "no_reply"] } } }),
+    db.match.count({ where: { sessionId } }),
+    db.match.findFirst({ where: { sessionId }, orderBy: { score: "desc" }, select: { personId: true } }),
+    db.outreach.count({ where: { sessionId } }),
+    db.outreach.count({ where: { sessionId, sentAt: { not: null } } }),
+    db.outreach.count({ where: { sessionId, status: { in: ["replied", "meeting", "rejected", "no_reply"] } } }),
     db.startup.count(),
     db.person.count(),
   ]);

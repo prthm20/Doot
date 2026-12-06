@@ -3,14 +3,17 @@ import { notFound } from "next/navigation";
 import { ConfidenceBadge, ScoreBar } from "@/components/ui";
 import { db } from "@/lib/db";
 import { ensureCandidates, PATTERNS } from "@/lib/email-finder";
+import { getSessionId } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 async function loadPerson(id: string) {
-  return db.person.findUnique({
+  const sessionId = await getSessionId();
+  const p = await db.person.findUnique({
     where: { id },
-    include: { startup: true, emails: true, match: true, outreach: true },
+    include: { startup: true, emails: true, matches: { where: { sessionId } }, outreaches: { where: { sessionId } } },
   });
+  return p && { ...p, match: p.matches[0] ?? null, outreach: p.outreaches[0] ?? null };
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {

@@ -6,6 +6,7 @@ import { bestCandidate } from "@/lib/email-finder";
 import { realSendEnabled, testRecipient } from "@/lib/mailer";
 import { getProfile } from "@/lib/profile";
 import type { Tone } from "@/lib/schemas";
+import { getSessionId } from "@/lib/session";
 import { Composer } from "./Composer";
 
 export const dynamic = "force-dynamic";
@@ -13,11 +14,13 @@ export const metadata = { title: "Compose" };
 
 export default async function ComposePage({ params }: { params: Promise<{ personId: string }> }) {
   const { personId } = await params;
-  const person = await db.person.findUnique({
+  const sessionId = await getSessionId();
+  const found = await db.person.findUnique({
     where: { id: personId },
-    include: { startup: true, emails: true, match: true, outreach: true },
+    include: { startup: true, emails: true, matches: { where: { sessionId } }, outreaches: { where: { sessionId } } },
   });
-  if (!person) notFound();
+  if (!found) notFound();
+  const person = { ...found, match: found.matches[0] ?? null, outreach: found.outreaches[0] ?? null };
 
   const profile = await getProfile();
   const best = bestCandidate(person.emails);

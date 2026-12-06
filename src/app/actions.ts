@@ -7,13 +7,15 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { STATUSES, withHistory } from "@/lib/outreach";
 import { TONES } from "@/lib/schemas";
+import { getSessionId } from "@/lib/session";
 
 /** Saves a manually edited draft (creates the outreach row if needed). */
 export async function saveDraft(input: { personId: string; subject: string; body: string; tone: string }) {
   const d = z.object({ personId: z.string(), subject: z.string(), body: z.string(), tone: z.enum(TONES) }).parse(input);
+  const sessionId = await getSessionId();
   await db.outreach.upsert({
-    where: { personId: d.personId },
-    create: { ...d, history: withHistory([], "drafted") },
+    where: { sessionId_personId: { sessionId, personId: d.personId } },
+    create: { ...d, sessionId, history: withHistory([], "drafted") },
     update: { subject: d.subject, body: d.body, tone: d.tone },
   });
   revalidatePath("/tracker");
@@ -22,12 +24,13 @@ export async function saveDraft(input: { personId: string; subject: string; body
 /** Changes status; "sent" also stamps sentAt and suggests a follow-up 5 days later. */
 export async function setStatus(personId: string, status: OutreachStatus) {
   if (!STATUSES.includes(status)) throw new Error("Unknown status");
-  const current = await db.outreach.findUniqueOrThrow({ where: { personId } });
+  const where = { sessionId_personId: { sessionId: await getSessionId(), personId } };
+  const current = await db.outreach.findUniqueOrThrow({ where });
   if (current.status === status) return;
 
   const sentNow = status === "sent" && !current.sentAt;
   await db.outreach.update({
-    where: { personId },
+    where,
     data: {
       status,
       history: withHistory(current.history, status),
@@ -42,7 +45,7 @@ export async function setStatus(personId: string, status: OutreachStatus) {
 
 export async function updateOutreachMeta(personId: string, data: { notes?: string; followUpAt?: string | null }) {
   await db.outreach.update({
-    where: { personId },
+    where: { sessionId_personId: { sessionId: await getSessionId(), personId } },
     data: {
       ...(data.notes !== undefined ? { notes: data.notes } : {}),
       ...(data.followUpAt !== undefined ? { followUpAt: data.followUpAt ? new Date(data.followUpAt) : null } : {}),

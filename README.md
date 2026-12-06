@@ -24,6 +24,8 @@ It is modelled on mpped.com, aimed at startups instead of investment banks.
 
 ## The flow
 
+Each browser gets its own anonymous session (a cookie), so every visitor has their own profile, matches, drafts and tracker. Nobody sees anyone else's data, and there is no sign-up.
+
 1. **Profile** (`/profile`): upload a CV as a PDF or paste text. The server extracts the text with `unpdf`, and a fast model turns it into education, companies, skills, interests and target roles. You edit everything before saving.
 2. **Matches** (`/matches`): a deterministic overlap score ranks all founders. The top 20 go to **one** fast-model call, which re-ranks them and writes a 1–2 sentence reason for each that names concrete overlaps. You can filter, search, and press `/` to focus search.
 3. **Founder** (`/people/[id]`): founder and company facts, every source URL, the match reason with its score breakdown, and the email candidates with `verified` / `likely` / `guess` badges.

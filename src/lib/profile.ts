@@ -1,10 +1,11 @@
 import type { Profile } from "@prisma/client";
 import { db } from "./db";
+import { getSessionId } from "./session";
 import { ProfileSchema, type ProfileData } from "./schemas";
 
-/** Reads the single profile row (or null if the user hasn't added one yet). */
+/** Reads this visitor's profile row (or null if they haven't added one yet). */
 export async function getProfile() {
-  const p = await db.profile.findUnique({ where: { id: 1 } });
+  const p = await db.profile.findUnique({ where: { id: await getSessionId() } });
   return p && hasProfile(p) ? p : null;
 }
 

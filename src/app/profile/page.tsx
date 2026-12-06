@@ -1,12 +1,13 @@
 import { db } from "@/lib/db";
 import { hasProfile, toProfileData } from "@/lib/profile";
+import { getSessionId } from "@/lib/session";
 import { ProfileEditor } from "./ProfileEditor";
 
 export const metadata = { title: "Profile" };
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
-  const row = await db.profile.findUnique({ where: { id: 1 } });
+  const row = await db.profile.findUnique({ where: { id: await getSessionId() } });
   const initial = row && hasProfile(row) ? toProfileData(row) : null;
 
   return (

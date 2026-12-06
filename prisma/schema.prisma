@@ -11,9 +11,12 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-// The user's own background. Single row (id = 1) — Doot is a single-user tool.
+// Each visitor gets an anonymous session (cookie "doot_sid", set in middleware).
+// Profile, Match and Outreach belong to a session, so visitors never see each other's data.
+
+// The visitor's own background. One row per session; id = the session id.
 model Profile {
-  id          Int      @id @default(1)
+  id          String   @id
   rawText     String   @default("")
   education   Json     @default("[]") // [{ institution, degree, field, year }]
   companies   Json     @default("[]") // [{ name, role, period, highlights }]
@@ -55,8 +58,8 @@ model Person {
   bio         String
   sourceUrls  String[]
   emails      EmailCandidate[]
-  match       Match?
-  outreach    Outreach?
+  matches     Match[]
+  outreaches  Outreach[]
 
   @@unique([startupId, name])
 }
@@ -91,12 +94,15 @@ model EmailCandidate {
 
 model Match {
   id         String   @id @default(cuid())
-  personId   String   @unique
+  sessionId  String
+  personId   String
   person     Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
   score      Float // final 0–100 after AI re-rank
   localScore Float // deterministic 0–100 overlap score
   reason     String
   createdAt  DateTime @default(now())
+
+  @@unique([sessionId, personId])
 }
 
 enum OutreachStatus {
@@ -110,7 +116,8 @@ enum OutreachStatus {
 
 model Outreach {
   id         String         @id @default(cuid())
-  personId   String         @unique
+  sessionId  String
+  personId   String
   person     Person         @relation(fields: [personId], references: [id], onDelete: Cascade)
   subject    String
   body       String
@@ -122,6 +129,9 @@ model Outreach {
   history    Json           @default("[]") // [{ status, at }]
   createdAt  DateTime       @default(now())
   updatedAt  DateTime       @updatedAt
+
+  @@unique([sessionId, personId])
+  @@index([sessionId, updatedAt])
 }
 
 // Every model call is logged here so the app can show real ₹ cost.
