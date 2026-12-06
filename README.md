@@ -10,7 +10,7 @@
 
 It is modelled on mpped.com, aimed at startups instead of investment banks.
 
-> 🔒 **Test mode is permanent.** Every email goes to `TEST_RECIPIENT` (you). No code path emails a founder.
+> 🔒 **Safe by default.** **Send test to me** always goes to `TEST_RECIPIENT` (you). **Send to founder** emails the founder only when `ALLOW_REAL_SEND=true`, after a confirm dialog that shows the exact address. It never sends to `guess` addresses, never emails the same founder twice, and stops at `DAILY_SEND_CAP` emails a day.
 
 | Onboarding | Matches | Compose |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ It is modelled on mpped.com, aimed at startups instead of investment banks.
 1. **Profile** (`/profile`): upload a CV as a PDF or paste text. The server extracts the text with `unpdf`, and a fast model turns it into education, companies, skills, interests and target roles. You edit everything before saving.
 2. **Matches** (`/matches`): a deterministic overlap score ranks all founders. The top 20 go to **one** fast-model call, which re-ranks them and writes a 1–2 sentence reason for each that names concrete overlaps. You can filter, search, and press `/` to focus search.
 3. **Founder** (`/people/[id]`): founder and company facts, every source URL, the match reason with its score breakdown, and the email candidates with `verified` / `likely` / `guess` badges.
-4. **Compose** (`/compose/[personId]`): a write-model draft under 120 words with one specific hook, one thing you built and one small ask. Switch tone, regenerate, edit, check the word count, save with `Ctrl+S`, **Send test to me**, then **Mark as sent** after you've sent it from your own inbox.
+4. **Compose** (`/compose/[personId]`): a write-model draft under 120 words with one specific hook, one thing you built and one small ask. Switch tone, regenerate, edit, check the word count, save with `Ctrl+S`, **Send test to me** to see it in your own inbox, then **Send to founder** (confirm dialog; marks it as sent in the tracker). If you send from Gmail yourself instead, use **Mark as sent**.
 5. **Tracker** (`/tracker`): status pipeline (drafted → sent → replied / meeting / rejected / no reply), status history, notes, follow-up dates, a **Follow-ups due** filter and CSV export.
 6. **Methodology** (`/methodology`): dataset stats, confidence distribution, **cost per 1,000 founders** computed from logged token usage, and the AI call log.
 
@@ -56,7 +56,9 @@ npm run dev                 # http://localhost:3000
 | `AI_MODEL_WRITE` | `anthropic/claude-sonnet-5.5`, for drafting |
 | `AI_EFFORT` | optional, default `low`; set it to empty to omit the `effort` parameter |
 | `SMTP_USER` / `SMTP_PASS` | Gmail address + app password |
-| `TEST_RECIPIENT` | **your** email; every send goes here |
+| `TEST_RECIPIENT` | **your** email; every **test** send goes here |
+| `ALLOW_REAL_SEND` | `true` enables **Send to founder**; anything else keeps it off (default off) |
+| `DAILY_SEND_CAP` | optional, default `20`; max real emails per day |
 | `APP_PASSCODE` | optional; if set, the whole app sits behind a passcode (recommended on a public URL) |
 
 ## SMTP verification (run locally)
@@ -83,7 +85,7 @@ flowchart LR
     AI["src/lib/ai.ts<br/>(only file that calls a model)"]
     EF[src/lib/email-finder.ts<br/>patterns + MX]
     M[src/lib/matching.ts<br/>local score]
-    ML[src/lib/mailer.ts<br/>to = TEST_RECIPIENT]
+    ML[src/lib/mailer.ts<br/>test → TEST_RECIPIENT<br/>real → founder, guarded]
   end
   DB[(Neon Postgres<br/>Prisma)]
   LLM[[AICredits proxy → Claude<br/>Haiku 5.5 · Sonnet 5.5]]

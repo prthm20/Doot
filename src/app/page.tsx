@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { realSendEnabled } from "@/lib/mailer";
 import { getProfile } from "@/lib/profile";
 
 export const dynamic = "force-dynamic";
@@ -66,7 +67,9 @@ export default async function Home() {
           actually reply to.
         </p>
         <p className="max-w-md text-sm text-ink-3">
-          Test mode is on. Every email goes to your own inbox, never to a founder.
+          {realSendEnabled()
+            ? "Live sending is on. Every email to a founder needs your confirmation, and test sends go to your own inbox."
+            : "Test mode is on. Every email goes to your own inbox, never to a founder."}
         </p>
       </section>
 

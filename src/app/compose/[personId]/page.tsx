@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ConfidenceBadge, EmptyState } from "@/components/ui";
 import { db } from "@/lib/db";
 import { bestCandidate } from "@/lib/email-finder";
-import { testRecipient } from "@/lib/mailer";
+import { realSendEnabled, testRecipient } from "@/lib/mailer";
 import { getProfile } from "@/lib/profile";
 import type { Tone } from "@/lib/schemas";
 import { Composer } from "./Composer";
@@ -41,7 +41,7 @@ export default async function ComposePage({ params }: { params: Promise<{ person
           </p>
         </div>
         <div className="text-right text-sm">
-          <p className="label">Would go to</p>
+          <p className="label">Founder&apos;s email</p>
           {best ? (
             <span className="inline-flex items-center gap-2">
               <span className="font-mono text-xs">{best.email}</span>
@@ -66,6 +66,13 @@ export default async function ComposePage({ params }: { params: Promise<{ person
         <Composer
           personId={person.id}
           reason={person.match?.reason ?? null}
+          founder={{
+            name: person.name,
+            email: best?.email ?? null,
+            confidence: best?.confidence ?? null,
+            realSendEnabled: realSendEnabled(),
+            alreadySent: Boolean(person.outreach?.sentAt),
+          }}
           initial={
             person.outreach
               ? {

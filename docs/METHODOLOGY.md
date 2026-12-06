@@ -71,7 +71,7 @@ The UI shows the badge next to every address, explains each label on hover, and 
 
 - **Next.js 15** (App Router) + **TypeScript (strict)** + **Tailwind v4**. Server components read from the database directly. Route handlers serve the AI, upload, send and CSV endpoints so errors map cleanly to toasts. Server actions handle simple writes.
 - **Prisma 6 + Postgres on Neon**: a pooled URL at runtime and a direct URL for schema pushes and seeding. Models: `Profile` (single row), `Startup`, `Person`, `EmailCandidate`, `Match`, `Outreach` (status, notes, follow-up, JSON status history), `AiCall`.
-- **Email:** nodemailer over Gmail SMTP with an app password. **Hard safety lock:** the recipient is always `TEST_RECIPIENT`. The founder's inferred address appears only inside the test email so the user can see who it would have gone to. "Mark as sent" records an email the user sent themselves.
+- **Email:** nodemailer over Gmail SMTP with an app password. **Test sends** always go to `TEST_RECIPIENT`, with the founder's inferred address shown inside the email. **Real sends** ("Send to founder", `/api/send-real`) are off unless `ALLOW_REAL_SEND=true`, and the server checks every send: the address must not be a `guess`, it must match the address the user confirmed in the dialog, the founder must not have been emailed already, and the day's count must be under `DAILY_SEND_CAP` (default 20). A successful send marks the outreach as sent and sets a follow-up date. "Mark as sent" records an email the user sent themselves.
 - **Deployment:** Vercel. The SMTP verification script runs locally. An optional `APP_PASSCODE` middleware stops a public URL from spending the AI balance.
 
 ```
@@ -82,7 +82,7 @@ Next.js server ── route handlers / server actions
    ├── src/lib/ai.ts ──────────► AICredits → Claude (Haiku / Sonnet)   [logs AiCall]
    ├── src/lib/matching.ts       (local score)
    ├── src/lib/email-finder.ts   (patterns + MX)
-   ├── src/lib/mailer.ts ──────► Gmail SMTP → TEST_RECIPIENT only
+   ├── src/lib/mailer.ts ──────► Gmail SMTP → TEST_RECIPIENT, or the founder (guarded)
    └── Prisma ─────────────────► Neon Postgres ◄── seed (data/startups.json)
                                               ◄── scripts/verify-smtp.ts (local, port 25)
 ```
@@ -110,7 +110,7 @@ The table above is the estimate. **The `/methodology` page recomputes it from re
 - **Keyword matching is shallow.** The local score relies on tag overlap, and synonyms beyond simple containment are missed. The AI re-rank partly makes up for this. Embeddings would be the next step if the dataset grew.
 - **The AI can still be wrong.** Prompts restrict the model to stored facts, and every draft is editable. The user must read before sending.
 - **Single user, no accounts.** That's deliberate for a personal tool. `APP_PASSCODE` protects a public deployment.
-- **No real sending.** This follows the brief. "Mark as sent" plus the tracker cover the workflow without risking unsolicited email.
+- **Real sending is opt-in and guarded.** It is off by default. When on, it is one email per founder, only to `verified`/`likely` addresses, with a confirm dialog and a daily cap, so a bad guess or a stray click can't spam anyone or hurt the sender's Gmail reputation.
 
 ## Beyond the product
 
